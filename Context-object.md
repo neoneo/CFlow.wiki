@@ -29,6 +29,8 @@ Arguments:
 1. The target
 1. The event type: only required for tasks in the 'event' phase
 
+You can create tasks with the factory methods that `Context` provides, see below.
+`Task` is an interface, so you can also create your own specific implementations.
 
 ## setDefaultTarget(required string)
 Sets the default target, used if no target is set explicitly.
@@ -38,3 +40,22 @@ Sets the default event type, used if no event type is set explicitly.
 
 ## setImplicitTasks(required boolean)
 Sets whether to use CFlow conventions if an event is dispatched that is not defined. If false, and such an event is dispatched, nothing happens. Otherwise, when true, two `Task`s are created that are then executed.
+
+## setControllerMapping(required string)
+Sets the (dot delimited) mapping that is used to find controllers. You don't have to set this, you can also provide the complete path in the configuration.
+
+## setViewMapping(required string)
+Sets the (slash delimited) mapping that is used to find views (.cfm templates). Like the controller mapping, this is optional.
+
+## Task createInvokeTask(required string, required string)
+Creates an `InvokeTask`. Arguments:
+
+1. The controller name. This is combined with the controller mapping to locate the controller component.
+1. The method name to be invoked when this task executes.
+
+## Task createDispatchTask(required string, required string, boolean = true)
+Creates a `DispatchTask`. Arguments:
+
+1. The target name of the event to dispatch.
+1. The event type.
+1. If true, cancels the calling event when the dispatched event is canceled. This is the default.
