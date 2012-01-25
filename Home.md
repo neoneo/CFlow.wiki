@@ -10,7 +10,8 @@ Strong points:
 * Debug information that really provides insight in what is happening in your app.
 * Straightforward object model. Check out the code!
 
-Weak points:  
+Weak points:
+  
 * CFlow's event mechanism allows you (forces you even) to keep things separate (loose coupling). However, if you have many events, especially if events dispatch events, keeping an overview becomes harder. You have to design your configuration carefully, and test individual parts separately, before moving on to combine events.
 * No big real world applications have been built with CFlow yet.
 
