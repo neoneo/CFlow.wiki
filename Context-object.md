@@ -29,3 +29,12 @@ Arguments:
 1. The target
 1. The event type: only required for tasks in the 'event' phase
 
+
+## setDefaultTarget(required string)
+Sets the default target, used if no target is set explicitly.
+
+## setDefaultEvent(required string)
+Sets the default event type, used if no event type is set explicitly.
+
+## setImplicitTasks(required boolean)
+Sets whether to use CFlow conventions if an event is dispatched that is not defined. If false, and such an event is dispatched, nothing happens. Otherwise, when true, two `Task`s are created that are then executed.
