@@ -10,9 +10,6 @@ Returns the content type of the response: HTML, JSON or TEXT.
 ## void setType(required string)
 Sets the content type of the response: HTML, JSON or TEXT.
 
-## string getContentType()
-Returns the mime-type of the response.
-
 ## void write(required any)
 Appends content to the response. The content must be a string, or be serializable to JSON.
 
@@ -20,7 +17,7 @@ Appends content to the response. The content must be a string, or be serializabl
 Deletes all content from the response.
 
 ## void render()
-Outputs the content to the page. Depending on the content type, it does the following:
+Outputs the content to the page. It sets the content header with the corresponding mime-type. Then, depending on the content type, it does the following:
 
-* TEXT and HTML: all string content is concatenated and written to the output.
+* TEXT and HTML: all simple content (`IsSimpleValue()`) is concatenated and written to the output. Complex content like structs and arrays is ignored.
 * JSON: if there is exactly one content element in the response, serializes that element to JSON. If there are multiple content elements, it serializes them all in an array.
