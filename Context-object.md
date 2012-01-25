@@ -2,7 +2,7 @@ Within CFlow, the `Context` object stores all information about events and makes
 
 All object instances, except `Event` and `Response` instances are 'static', and thus cached by `Context`. These static objects therefore live as long as the `Context` object lives. Usually, you would create an instance of `Context` in `onApplicationStart()`, but basically it's up to you how you handle `Context` instances.
 
-The `Context` exposes the following methods:
+`Context` exposes the following methods:
 
 ## Response handleRequest()
 This is a default request handling implementation, that gathers variables in the `url` and `form` scopes, and dispatches the corresponding event. If there are `target` and `event` variables present in those scopes, then those variables define the event target and type. If they are not present, which happens for instance with the initial request to your application, the default target and default event are used. You can set these using `setDefaultTarget()` and `setDefaultEvent()`.  
@@ -19,13 +19,13 @@ Arguments:
 
 The method returns the `Response` object that contains all generated content.
 
-## register(required Task, required string, required string, required string)
+## register(required Task, required string, required string, optional string)
 Registers a `Task` to be executed for a given target and event, during a given phase. Use this method if you don't want to configure using the default XML dialect.
 
 Arguments:
 
 1. The `Task` to be executed
-1. The phase: 'start', 'before', 'after', 'end', or 'event'
+1. The phase: 'start', 'before', 'after', 'end', or 'event'  
 1. The target
-1. The event type
+1. The event type: only required for tasks in the 'event' phase
 
