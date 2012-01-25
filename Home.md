@@ -6,6 +6,7 @@ Strong points:
 * No instructions about what your url's should look like. Whether you rewrite them or not, CFlow doesn't care.
 * Conventions-based if you want to, elaborate configuration if you need to.
 * Configuration can be done programmatically, you don't have to use the provided XML dialect. If you want, you roll your own configuration format.
+* Additional 'phases' in request handling: start, before, after and end.
 * Debug information that really provides insight in what is happening in your app.
 * Simple object hierarchy. Check out the code!
 
