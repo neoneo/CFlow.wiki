@@ -30,6 +30,8 @@ If you don't want any of this, you can also use:
 
 which allows you to do whatever you want with urls, forms and what have you before you pass it to CFlow.
 
+Finally, `response.render()` outputs the generated content.
+
 Since we're using conventions, and no configuration is defined, CFlow will now create two tasks for this event: an invoke task that will invoke a method on a controller; and a render task that will render a .cfm template.
 
 Let's suppose that we now have a target 'session' and event type 'login'. In this case, CFlow creates a controller instance of dot.delimited.mapping.session, and invokes the method `login()`. When this method returns, it will include /slash/delimited/mapping/login.cfm, which generates the output.
