@@ -26,7 +26,7 @@ The `handleRequest()` method collects the url and form variables into a struct a
 
 If you don't want any of this, you can also use:
 
-    application.context.handleEvent(targetString, eventString [, dataStruct]);
+    var response = application.context.handleEvent(targetString, eventString [, dataStruct]);
 
 which allows you to do whatever you want with urls, forms and what have you before you pass it to CFlow.
 
