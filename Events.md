@@ -14,13 +14,14 @@ In your Application.cfc, edit onApplicationStart():
     application.setControllerMapping("dot.delimited.mapping");
     application.setViewMapping("/slash/delimited/mapping");
 
-The call to `setImplicitTasks` tells CFlow that if an event occurs that is not defined in the configuration, it should create tasks based on the framework convention, described below.
+The call to `setImplicitTasks()` tells CFlow that if an event occurs that is not defined in the configuration, it should create tasks based on the framework convention, described below.  
+The calls to `setControllerMapping()` and `setViewMapping()` are optional, but given we're using only conventions, it's advisable to use them in order to control where CFlow is looking for controllers and views, respectively.
 
 In onRequest():
 
     application.context.handleRequest();
 
-The handleRequest() method collects the url and form variables into a struct and puts that on a new Event object. It further expects parameters named target and event (present in the url or form scope), for instance /index.cfm?target=session&event=login.
+The `handleRequest()` method collects the url and form variables into a struct and puts that on a new `Event` object. It further expects parameters named target and event (present in the url or form scope), for instance /index.cfm?target=session&event=login.
 
 If you don't want any of this, you can also use:
 
