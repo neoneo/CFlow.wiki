@@ -14,6 +14,8 @@ In your Application.cfc, edit onApplicationStart():
     application.setControllerMapping("dot.delimited.mapping");
     application.setViewMapping("/slash/delimited/mapping");
 
+The call to `setImplicitTasks` tells CFlow that if an event occurs that is not defined in the configuration, it should create tasks based on the framework convention, described below.
+
 In onRequest():
 
     application.context.handleRequest();
