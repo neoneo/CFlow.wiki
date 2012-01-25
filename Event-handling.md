@@ -19,7 +19,8 @@ The calls to `setControllerMapping()` and `setViewMapping()` are optional, but g
 
 In onRequest():
 
-    application.context.handleRequest();
+    var response = application.context.handleRequest();
+    WriteOutput(response.render());
 
 The `handleRequest()` method collects the url and form variables into a struct and puts that on a new `Event` object. It further expects parameters named target and event (present in the url or form scope), for instance /index.cfm?target=session&event=login.
 
