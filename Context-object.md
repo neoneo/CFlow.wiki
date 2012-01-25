@@ -1,11 +1,11 @@
-Within CFlow, the `Context` object stores all information about events and makes object instances, such as controllers, available to executing tasks.
+The `Context` object stores all information about events and makes object instances, such as controllers, available to executing tasks.
 
-All object instances, except `Event` and `Response` instances are 'static', and thus cached by `Context`. These static objects therefore live as long as the `Context` object lives. Usually, you would create an instance of `Context` in `onApplicationStart()`, but basically it's up to you how you handle `Context` instances.
+All object instances, except `Event` and `Response` instances, are 'static', and thus cached by `Context`. These static objects therefore live as long as the `Context` object lives. Usually, you would create an instance of `Context` in `onApplicationStart()`, but basically it's up to you how you handle `Context` instances.
 
 `Context` exposes the following methods:
 
 ## Response handleRequest()
-This is a default request handling implementation, that gathers variables in the `url` and `form` scopes, and dispatches the corresponding event. If there are `target` and `event` variables present in those scopes, then those variables define the event target and type. If they are not present, which happens for instance with the initial request to your application, the default target and default event are used. You can set these using `setDefaultTarget()` and `setDefaultEvent()`.  
+This is a default request handling implementation, that gathers variables in the `url` and `form` scopes, and dispatches the corresponding event. If there are `target` and `event` variables present in those scopes, then those variables define the event target and type. If they are not present the default target and default event are used. You can set these using `setDefaultTarget()` and `setDefaultEvent()`.  
 The method returns the `Response` object that contains all generated content.
 
 ## Response handleEvent(required string, required string, optional struct)
