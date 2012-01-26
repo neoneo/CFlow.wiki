@@ -152,9 +152,9 @@ In the goodbye event in the world target, an event 'exit' is dispatched on the s
 So you can mix configuration with convention, although it's probably not good practice.
 
 # Reading the XML configuration
-For this, you use the `TaskReader` object. You just create one like so:
+For this, you use the `XmlReader` object. You just create one like so:
 
-    var reader = new cflow.request.TaskReader();
+    var reader = new cflow.request.XmlReader();
 
 You then point it to the directory where your xml files are located. So you don't point to individual files. The reader uses `ExpandPath()` so any path that can be resolved like this, is ok. The reader now reads all xml files in this directory and its subdirectories.
 
