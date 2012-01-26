@@ -20,7 +20,7 @@ CFlow is a new framework. Any feedback is greatly appreciated.
 # Getting started
 Start by reading about [event handling](wiki/Event-handling). This should give you a good idea of how things work out of the box. Then check out [controllers](wiki/Controllers) and [views](wiki/Views), to learn about the building blocks. When you're ready, proceed to [configuration](wiki/Configuration), which will tell you how to wire things together. Don't forget to read about [debugging](wiki/Debugging).
 
-For reference, these pages describe the objects that you'll need to access. If you want to know more, just check out the code itself.
+The following pages are provided for reference. If you want to know more, just check out the code itself.
 
 * [Installation](wiki/Installation)
 * [The `Context` object](wiki/Context-object)
