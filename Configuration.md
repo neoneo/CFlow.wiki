@@ -169,4 +169,4 @@ When all your configuration files are read, you call (assuming the `Context` obj
 
 This creates all `Task` instances and registers them at the given context. In the process, all `Controller` instances are created as well, so all 'static' objects are now available and ready for use.
 
-Since the whole configuration is now in memory, compiled in object instances that execute code, CFlow contains very little boilerplate code when processing a request. Since most objects are (treated as) static, object creation is kept to a minimum, which, at least in the case of ColdFusion, is a good thing performance wise. 
+Since the whole configuration is now compiled in object instances that execute code, CFlow contains very little boilerplate code when processing a request. Since most objects are (treated as) static, object creation is kept to a minimum, which, at least in the case of ColdFusion, is a good thing performance wise. 
