@@ -56,17 +56,17 @@ Attributes:
 
 Including another target occurs following these rules:
 
-* If the target already has a definition for an event, the event is not included.
+* If the receiving target already has a definition for an event, the event is not included.
 * Start and before tasks from the included target are prepended to the existing start and before tasks, respectively.
 * After and end tasks are appended to any existing after and end tasks.
 
 Of course the last two rules don't apply if you only include a specific event (i.e. if there is an event attribute).
 
-Multiple `<include>`s are processed in order, following the above rules. So start tasks from the last `<include>` are executed first, followed by start tasks from one before that, etc.
+Multiple `<include>`s are processed in _reverse_ order. This is done to try to obey the principle of least surprise. If they were processed in order, the first include would execute its start tasks last, following the rules above. Semantically, this doesn't seem right. Now, in reverse order, start tasks from the first `<include>` are executed first, followed by start tasks from the one after that, etc., and end tasks from the first `<include>` are executed last.
 
 If some to be included target A includes another target B, first target B is included in target A, and the result of this is then included. Circular references are not allowed.
 
-It is entirely possible that included `<invoke>` nodes have no explicit controller (attribute). At the same time,  the corresponding `<target>` node might have no default controller specified. If this occurs, the receiving target's default controller is expected to expose the method to be invoked. You will get a runtime exception if the include cascade produces tasks without a controller.
+Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of their original target before they are included. At the same time,  their original `<target>` node might have no default controller specified. If this occurs, the receiving target's default controller is used, if set (and so on). You will get a runtime exception if the include cascade produces tasks without a controller.
 
 ## Defining tasks
 Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>` and `<render>`. The order of these nodes specifies the order of execution.
