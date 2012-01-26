@@ -4,13 +4,13 @@ First, you get to define tasks for different phases. There are 5 phases, in orde
 
 * start: these tasks are executed exactly once during the whole event handling cycle.
 * before: these tasks are executed every time an event is dispatched on this target, but only if the event is not canceled in one of the start tasks.
-* event: these tasks are executed if a matching event is defined here, again only if the event is not canceled in one of the previous phases. If not, then nothing happens unless implicit tasks is set.
-* after: these tasks are executed every time an event is dispatched on this target, with the same condition as the previous phases.
+* event: these tasks are executed if a matching event is defined here, only if the event is not canceled in one of the previous phases. If not, then nothing happens unless implicit tasks is set.
+* after: these tasks are executed every time an event is dispatched on this target, if the event is not canceled in one of the previous phases.
 * end: these tasks are always executed exactly once, regardless of event canceling.
 
-These phases allow you to describe most things that you might want your application to do. This includes aspect oriented things like logging for instance.
+These phases allow you to describe most things that you might want your application to do. This includes aspect oriented stuff like logging for instance.
 
-All this you can also do programmatically, by using the methods provided by `Context`.
+All this you can also do programmatically, by using the methods provided by [`Context`](../wiki/Context-object).
 
 The second nifty feature you get with configuration, is not available programmatically. You can include definitions from one target in another. These includes can be recursive: a target that is included may itself include yet another target, and so forth. See below at the `<include>` node description.
 
@@ -19,7 +19,7 @@ The XML allows you to define events within targets. You can do this in one file,
 
 Below all the node types are described, followed by an example.
 
-## <target>
+## &lt;target&gt;
 Attributes:
 
 * name: the name of the target
@@ -27,25 +27,25 @@ Attributes:
 
 `<target>` can have the following child nodes:
 
-## <start>
+## &lt;start&gt;
 Defines tasks for the start phase.
 
-## <before>
+## &lt;before&gt;
 Defines tasks for the before phase.
 
-## <event>
+## &lt;event&gt;
 Defines an event for this target.
 Attributes:
 
 * type: the event type (required)
 
-## <after>
+## &lt;after&gt;
 Defines tasks for the after phase.
 
-## <end>
+## &lt;end&gt;
 Defines tasks for the end phase.
 
-## <include>
+## &lt;include&gt;
 Includes tasks from another target.
 Attributes:
 
@@ -60,7 +60,7 @@ Including another target occurs following these rules:
 
 Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>` and `<render>`.
 
-## <invoke>
+## &lt;invoke&gt;
 Invokes a method on a controller.
 Attributes:
 
@@ -69,7 +69,7 @@ Attributes:
 
 This node can contain child task nodes. These are only executed if the event is canceled.
 
-## <dispatch>
+## &lt;dispatch&gt;
 Dispatches an event.
 Attributes:
 
@@ -80,7 +80,7 @@ If the dispatched event is canceled, the current event is also canceled.
 
 This node can contain child task nodes. These are only executed if the dispatched event, and therefore the current event, is canceled.
 
-## <render>
+## &lt;render&gt;
 Renders a view by including the corresponding template.
 Attributes:
 
