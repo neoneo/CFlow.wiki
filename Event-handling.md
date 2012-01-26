@@ -3,17 +3,18 @@ In CFlow, everything happens within an event. In your configuration, or by conve
 CFlow is inspired in part by Javascript's event mechanism. As in Javascript, an event has a target and a type. In CFlow you can view the target as a category or group of events. The type is the name of the event.  
 For instance, there could be a target 'session' that has events 'login', 'logout', etc.
 
-Likewise, when an event occurs, and Event object is created and populated. This event is passed from task to task. Tasks can put information on it that is then available to other tasks along the line.
+When an event occurs, such as when a request is received, an `Event` object is created and populated. This object is passed from task to task. Tasks can put information on it that is then available to other tasks along the line.
 
 To clarify things more, we'll now walk through the event handling using the framework conventions.
 
-In your Application.cfc, edit onApplicationStart():
+In your Application.cfc, edit `onApplicationStart()`:
 
     application.context = new cflow.request.Context();
     application.context.setImplicitTasks(true); // enable conventions
-    application.setControllerMapping("dot.delimited.mapping");
-    application.setViewMapping("/slash/delimited/mapping");
+    application.context.setControllerMapping("dot.delimited.mapping");
+    application.context.setViewMapping("/slash/delimited/mapping");
 
+The `Context` object contains all information that CFlow needs to execute tasks associated with a request. You don't have to create it in `onApplicationStart()` per se, but that is the logical place since only one instance of it is needed for the life of the application.
 The call to `setImplicitTasks()` tells CFlow that if an event occurs that is not defined in the configuration, it should create tasks based on the framework convention, described below.  
 The calls to `setControllerMapping()` and `setViewMapping()` are optional, but given we're using only conventions, it's advisable to use them in order to control where CFlow is looking for controllers and views, respectively.
 
