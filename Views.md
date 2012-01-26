@@ -7,4 +7,4 @@ This is a struct containing all event information. Everything that's put on the 
 
 ## response
 This is the [`Response`](../wiki/Response-object) object where rendered content is gathered.  
-Content rendered in the view is automatically appended on the object, but access to it will come in handy at times.
+Most of the time you won't need to use this object, because content rendered in the view is automatically appended on the object. But access to it will come in handy at times.
