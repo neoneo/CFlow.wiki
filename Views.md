@@ -3,8 +3,8 @@ A view is a regular .cfm template, exactly like in old times. Including `<cfquer
 A view template has the following variables available to do its work:
 
 ## properties
-This is a struct containing all event information. Everything that's put on the [`Event`](wiki/Event-object) object is available through this variable.
+This is a struct containing all event information. Everything that's put on the [`Event`](../wiki/Event-object) object is available through this variable.
 
 ## response
-This is the [`Response`](wiki/Response-object) object where rendered content is gathered.  
+This is the [`Response`](../wiki/Response-object) object where rendered content is gathered.  
 Content rendered in the view is automatically appended on the object, but access to it will come in handy at times.
