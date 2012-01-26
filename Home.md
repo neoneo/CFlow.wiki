@@ -3,7 +3,7 @@ CFlow is a lightweight ColdFusion framework, intended for small websites and lar
 Strong points:
 
 * You attach CFlow to your code, instead of attaching your code to the framework. No need to have application.cfc extend a framework cfc, no use of public scopes: CFlow plays cool with existing code bases and other frameworks.
-* No requirements about what your url's should look like. Whether you use SES urls, which parameter names you use, CFlow doesn't really care. It's in your hands.
+* No requirements about what your urls should look like. Whether you use SES urls, which parameter names you use, CFlow doesn't really care. It's in your hands.
 * Conventions-based if you want to, elaborate configuration if you need to.
 * Programmatic configuration from the ground up, you don't have to use the provided XML dialect. If you want, you roll your own configuration format.
 * Additional 'phases' in request handling: start, before, after and end.
