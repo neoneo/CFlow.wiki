@@ -1,4 +1,4 @@
-For every event, and in some other instances, a new `Event` object is created. Handling a request also begins with an event, but during the event handling other events can be dispatched, which leads to new `Event` instances.
+For every event, and in some other instances, a new `Event` object is created. Handling a request also begins with an event. Additionally, during the event handling other events can be dispatched, which leads to new `Event` instances.
 
 You can use an `Event` object just like a struct in the event handlers in your controllers, to pass information on to subsequent tasks. The object itself is not passed to view templates. Views only receive a properties struct, obtained with `getProperties()`.
 
