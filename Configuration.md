@@ -4,20 +4,22 @@ First, you get to define tasks for different phases. There are 5 phases, in orde
 
 * start: these tasks are executed exactly once during the whole event handling cycle.
 * before: these tasks are executed every time an event is dispatched on this target, but only if the event is not canceled in one of the start tasks.
-* event: these tasks are executed if a matching event is defined here, only if the event is not canceled in one of the previous phases. If not, then nothing happens unless implicit tasks is set.
+* event: these tasks are specific for a given event type. They are executed only for that particular event, provided the event is not canceled in one of the previous phases. 
 * after: these tasks are executed every time an event is dispatched on this target, if the event is not canceled in one of the previous phases.
 * end: these tasks are always executed exactly once, regardless of event canceling.
-
-These phases allow you to describe most things that you might want your application to do. This includes aspect oriented stuff like logging for instance.
 
 All this you can also do programmatically, by using the methods provided by [`Context`](../wiki/Context-object).
 
 The second nifty feature you get with configuration, is not available programmatically. You can include definitions from one target in another. These includes can be recursive: a target that is included may itself include yet another target, and so forth. See below at the `<include>` node description.
 
 # The XML dialect
-The XML allows you to define events within targets. You can do this in one file, or in separate files within the same directory. If you define multiple targets in one file, the root node you use `<targets>`. Within it you define one or more `<target>` child nodes. A `<target>` node itself can also be the root node, in which case you define one target in that file.
+The XML reflects how tasks are executed by CFlow. Tasks are organized in targets (a 'category') and within those in events. Additionally there are the various phases as described above.
 
+The root node of an xml file is either `<targets>`, if you define multiple targets in one file, or `<target>`, for one target per file.
 Below all the node types are described, followed by an example.
+
+## &lt;targets&gt;
+Contains one or more `<target>` nodes.
 
 ## &lt;target&gt;
 Attributes:
@@ -34,7 +36,7 @@ Defines tasks for the start phase.
 Defines tasks for the before phase.
 
 ## &lt;event&gt;
-Defines an event for this target.
+Defines targets for an event on this target.
 Attributes:
 
 * type: the event type (required)
@@ -50,17 +52,26 @@ Includes tasks from another target.
 Attributes:
 
 * target: the name of the target to include tasks from (required)
-* event: the event type to include (optional). If no event attribute is present, the complete target is included.
+* event: the event type to include (optional). If no event attribute is present, the complete target is included, including all phases defined for it.
 
 Including another target occurs following these rules:
-* If the target already has a definition for the event type, the event is not included.
-* If the target has start tasks, start tasks from the included target are prepended to the existing start tasks.
-* For before tasks, the same goes as for start tasks.
+
+* If the target already has a definition for an event, the event is not included.
+* Start and before tasks from the included target are prepended to the existing start and before tasks, respectively.
 * After and end tasks are appended to any existing after and end tasks.
 
-Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>` and `<render>`.
+Of course the last two rules don't apply if you only include a specific event (i.e. if there is an event attribute).
 
-## &lt;invoke&gt;
+Multiple `<include>`s are processed in order, following the above rules. So start tasks from the last `<include>` are executed first, followed by start tasks from one before that, etc.
+
+If some to be included target A includes another target B, first target B is included in target A, and the result of this is then included. Circular references are not allowed.
+
+It is entirely possible that included `<invoke>` nodes have no explicit controller (attribute). At the same time,  the corresponding `<target>` node might have no default controller specified. If this occurs, the receiving target's default controller is expected to expose the method to be invoked. You will get a runtime exception if the include cascade produces tasks without a controller.
+
+## Defining tasks
+Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>` and `<render>`. The order of these nodes specifies the order of execution.
+
+### &lt;invoke&gt;
 Invokes a method on a controller.
 Attributes:
 
@@ -69,7 +80,7 @@ Attributes:
 
 This node can contain child task nodes. These are only executed if the event is canceled.
 
-## &lt;dispatch&gt;
+### &lt;dispatch&gt;
 Dispatches an event.
 Attributes:
 
@@ -80,13 +91,14 @@ If the dispatched event is canceled, the current event is also canceled.
 
 This node can contain child task nodes. These are only executed if the dispatched event, and therefore the current event, is canceled.
 
-## &lt;render&gt;
+### &lt;render&gt;
 Renders a view by including the corresponding template.
 Attributes:
 
 * template: the template to render. Leave out the .cfm extension, it is appended by the task. The task looks for the template using the view mapping (if set), in a directory with the name of the target.
 
-As an example, let's define some tasks for a hello world application that needs authentication. This allows us to use most of the features above.
+# Example
+Let's define some tasks for a hello world application that needs authentication. This allows us to use most of the features above.
 
     <?xml version="1.0"?>
     <targets>
@@ -156,3 +168,5 @@ When all your configuration files are read, you call (assuming the `Context` obj
     reader.register(application.context);
 
 This creates all `Task` instances and registers them at the given context. In the process, all `Controller` instances are created as well, so all 'static' objects are now available and ready for use.
+
+Since the whole configuration is now in memory, compiled in object instances that execute code, CFlow contains very little boilerplate code when processing a request. Since most objects are (treated as) static, object creation is kept to a minimum, which, at least in the case of ColdFusion, is a good thing performance wise. 
