@@ -1,4 +1,4 @@
-CFlow is a lightweight ColdFusion framework, intended for small websites and large web applications alike. Like most other frameworks, it facilitates web application development using the Model-View-Controller pattern. Yes, there are many frameworks out there, so there must have been [reasons](wiki/Reasons/) why CFlow was developed.
+CFlow is an elegant, lightweight ColdFusion framework, intended for small websites and large web applications alike. Like most other frameworks, it facilitates web application development using the Model-View-Controller pattern. Yes, there are many frameworks out there, so there must have been [reasons](wiki/Reasons/) why CFlow was developed.
 
 Strong points:
 
@@ -16,3 +16,15 @@ Of course, all things have their weaker points:
 * No big real world applications have been built with CFlow yet.
 
 CFlow is a new framework. Any feedback is greatly appreciated.
+
+# Getting started
+Start by reading about [event handling](wiki/Event-handling). This should give you a good idea of how things work out of the box. Then check out [controllers](wiki/Controllers) and [views](wiki/Views), to learn about the building blocks. When you're ready, proceed to [configuration](wiki/Configuration), which will tell you how to wire things together. Don't forget to read about [debugging](wiki/Debugging).
+
+For reference, these pages describe the objects that you'll need to access. If you want to know more, just check out the code itself.
+
+* [Installation](wiki/Installation)
+* [The `Context` object](wiki/Context-object)
+* [The `Event` object](wiki/Event-object)
+* [The `Response` object](wiki/Response-object)
+
+Or just view [all available pages](wiki/_pages).
