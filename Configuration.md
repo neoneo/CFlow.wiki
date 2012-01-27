@@ -30,22 +30,22 @@ Attributes:
 `<target>` can have the following child nodes:
 
 ## &lt;start&gt;
-Defines tasks for the start phase.
+Defines tasks for the start phase. At most 1 node can be present.
 
 ## &lt;before&gt;
-Defines tasks for the before phase.
+Defines tasks for the before phase. At most 1 node can be present.
 
 ## &lt;event&gt;
-Defines targets for an event on this target.
+Defines targets for an event on this target. For each event there will be a node.
 Attributes:
 
 * type: the event type (required)
 
 ## &lt;after&gt;
-Defines tasks for the after phase.
+Defines tasks for the after phase. At most 1 node can be present.
 
 ## &lt;end&gt;
-Defines tasks for the end phase.
+Defines tasks for the end phase. At most 1 node can be present.
 
 ## &lt;include&gt;
 Includes tasks from another target.
@@ -66,7 +66,7 @@ Multiple `<include>`s are processed in _reverse_ order. This is done to try to o
 
 If some to be included target A includes another target B, first target B is included in target A, and the result of this is then included. Circular references are not allowed.
 
-Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of their original target before they are included. At the same time,  their original `<target>` node might have no default controller specified. If this occurs, the receiving target's default controller is used, if set (and so on). You will get a runtime exception if the include cascade produces tasks without a controller.
+Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of their original target before they are included. At the same time,  their original `<target>` node might have no default controller specified. If this occurs, the receiving target's default controller is used, if set (and so on). After processing all includes, any invoke tasks without a controller are ignored.
 
 ## Defining tasks
 Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>` and `<render>`. The order of these nodes specifies the order of execution.
@@ -115,8 +115,8 @@ Let's define some tasks for a hello world application that needs authentication.
         </target>
 
         <target name="world" defaultcontroller="World">
-            <include target="session" />
             <include target="template" />
+            <include target="session" />
             <before>
                 <invoke controller="global.Navigation" method="storeCrumbTrail" />
             </before>
