@@ -141,13 +141,12 @@ Let's define some tasks for a hello world application that needs authentication.
 
 As you can see this is pretty readable.  
 By including the session target in the world target, we've put everything that's happening in this target behind authentication. Following the rules above, in the start phase, first template/header.cfm is rendered (defined in the template target), then the Session controller's `authenticate()` method is invoked. If authentication fails, it cancels the event and the task's child tasks are executed, in this case dispatching an event. This event invokes the `write()` method on the `global.Logger` controller, followed by rendering session/failed.cfm. After this, the end tasks (rendering template/footer) are (always) executed.  
-Look at the order of the includes: the last include's start task are executed first, and its end tasks are executed last.
 
 ## Conventions
 In the goodbye event in the world target, an event 'exit' is dispatched on the session target. This event is not defined there, so what happens now depends on whether `setImplicitTasks(true)` was called on the `Context`. If so, then two tasks are created and executed, based on the framework convention. In this case, these are:
 
-1. An invoke task that will invoke the method `exit()` on controller `session`. So the target name is used for the controller name, and the event type is used for the method.
-1. A render task that will try to render the template session/exit.cfm. The target name is used for the directory (within the viewmapping set on the `Context` object), and the event type is the name of the template.
+1. An invoke task that will invoke the method `exit()` on controller `session`. So the target name is used for the controller name, and the event type is used for the method name.
+1. A render task that will render the template session/exit.cfm. The target name is used for the directory (within the viewmapping set on the `Context` object), and the event type is the name of the template.
 
 So you can mix configuration with convention, although it's probably not good practice.
 
@@ -167,6 +166,6 @@ When all your configuration files are read, you call (assuming the `Context` obj
 
     reader.register(application.context);
 
-This creates all `Task` instances and registers them at the given context. In the process, all `Controller` instances are created as well, so all 'static' objects are now available and ready for use.
+At this point, first all includes are processed. Then the reader creates all `Task` instances and registers them at the given context. In the process, all `Controller` instances are created as well, so all 'static' objects are now available and ready for use.
 
 Since the whole configuration is now compiled in object instances that execute code, CFlow contains very little boilerplate code when processing a request. Since most objects are (treated as) static, object creation is kept to a minimum, which, at least in the case of ColdFusion, is a good thing performance wise. 
