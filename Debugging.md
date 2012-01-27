@@ -16,3 +16,58 @@ An advantage of this approach is that you don't have to output those results in 
 
 Unfortunately, views have no access to the event object and can therefore not put messages in the debug output. The need for that should be little though, because views shouldn't contain much logic. However, debugging a view will be necessary sometimes, and you may have to resort to old tactics here. As a tip, use `<cfexit>` instead of `<cfabort>` when you need to stop the rendering process for some reason. This will leave the debug output available.
 
+# Example output
+The [configuration page](../wiki/Configuration) includes this example configuration (check back over there if this is new to you):
+
+    <?xml version="1.0"?>
+	<targets>
+	    <target name="session" defaultcontroller="Session">
+	        <start>
+	             <invoke method="authenticate">
+	                 <dispatch event="failed" />
+	             </invoke>
+	        </start>
+	        <event type="failed">
+	             <invoke controller="global.Logger" method="write" />
+	             <render template="failed" />
+	        </event>
+	    </target>
+	
+	    <target name="world" defaultcontroller="World">
+	        <include target="template" />
+	        <include target="session" />
+	        <before>
+	            <invoke controller="global.Logger" method="write" />
+	        </before>
+	        <event type="hello">
+	            <render template="hello" />
+	            <dispatch event="goodbye" />
+	        </event>
+	        <event type="goodbye">
+	            <dispatch target="session" event="exit" />
+	            <render template="goodbye" />
+	        </event>
+	    </target>
+	
+	    <target name="template">
+	        <start>
+	            <render template="header" />
+	        </start>
+	        <end>
+	            <render template="footer" />
+	        </end>
+	    </target>
+	</targets>
+
+In the case where access is allowed, the debug output looks something like this. 
+
+![Example debug output](http://neoneo.nl/png/github/cflow-example1.png)
+
+We see here that the global.Logger controller added a custom message. Since two events are dispatched on the world target, the global.Logger is invoked twice because it is defined in the before phase of the world target.  
+Notice also that the session.exit event has no associated tasks (conventions are not used).
+
+When access is denied, the debug output looks as follows:
+
+![Example debug output](http://neoneo.nl/png/github/cflow-example2.png)
+
+We see that the event is canceled and what happens afterwards, and also what doesn't happen (no before, event, and after phases).
