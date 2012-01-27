@@ -1,6 +1,6 @@
 In CFlow, everything happens within an event. In your configuration, or by convention, there are tasks associated with each event. These tasks are executed in order.
 
-CFlow is inspired in part by Javascript's event mechanism. As in Javascript, an event has a target and a type. In CFlow you can view the target as a category or group of events. The type is the name of the event.  
+An event has a target and a type. You can view the target as a category or group of events. The type is the name of the event.  
 For instance, there could be a target 'session' that has events 'login', 'logout', etc.
 
 When an event occurs, such as when a request is received, an `Event` object is created and populated. This object is passed from task to task. Tasks can put information on it that is then available to other tasks along the line.
