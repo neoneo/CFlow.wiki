@@ -101,46 +101,47 @@ Attributes:
 Let's define some tasks for a hello world application that needs authentication. This allows us to use most of the features above.
 
     <?xml version="1.0"?>
-    <targets>
-        <target name="session" defaultcontroller="Session">
-            <start>
-                 <invoke method="authenticate">
-                     <dispatch event="failed" />
-                 </invoke>
-            <start>
-            <event type="failed">
-                 <invoke controller="global.Logger" method="write" />
-                 <render template="failed" />
-            </event>
-        </target>
-
-        <target name="world" defaultcontroller="World">
-            <include target="template" />
-            <include target="session" />
-            <before>
-                <invoke controller="global.Navigation" method="storeCrumbTrail" />
-            </before>
-            <event type="hello">
-                <render template="hello" />
-            </event>
-            <event type="goodbye">
-                <dispatch target="session" event="exit" />
-                <render template="goodbye" />
-            </event>
-        </target>
-
-        <target name="template">
-            <start>
-                <render template="header" />
-            </start>
-            <end>
-                <render template="footer" />
-            </end>
-        </target>
-    </targets>
-
+	<targets>
+	    <target name="session" defaultcontroller="Session">
+	        <start>
+	             <invoke method="authenticate">
+	                 <dispatch event="failed" />
+	             </invoke>
+	        </start>
+	        <event type="failed">
+	             <invoke controller="global.Logger" method="write" />
+	             <render template="failed" />
+	        </event>
+	    </target>
+	
+	    <target name="world" defaultcontroller="World">
+	        <include target="template" />
+	        <include target="session" />
+	        <before>
+	            <invoke controller="global.Logger" method="write" />
+	        </before>
+	        <event type="hello">
+	            <render template="hello" />
+	            <dispatch event="goodbye" />
+	        </event>
+	        <event type="goodbye">
+	            <dispatch target="session" event="exit" />
+	            <render template="goodbye" />
+	        </event>
+	    </target>
+	
+	    <target name="template">
+	        <start>
+	            <render template="header" />
+	        </start>
+	        <end>
+	            <render template="footer" />
+	        </end>
+	    </target>
+	</targets>
 As you can see this is pretty readable.  
 By including the session target in the world target, we've put everything that's happening in this target behind authentication. Following the rules above, in the start phase, first template/header.cfm is rendered (defined in the template target), then the Session controller's `authenticate()` method is invoked. If authentication fails, it cancels the event and the task's child tasks are executed, in this case dispatching an event. This event invokes the `write()` method on the `global.Logger` controller, followed by rendering session/failed.cfm. After this, the end tasks (rendering template/footer) are (always) executed.  
+For the case when access is allowed, it's not very difficult to follow the flow. To see the flow visualized, check out the [debugging page](../wiki/Debugging).
 
 ## Conventions
 In the goodbye event in the world target, an event 'exit' is dispatched on the session target. This event is not defined there, so what happens now depends on whether `setImplicitTasks(true)` was called on the `Context`. If so, then two tasks are created and executed, based on the framework convention. In this case, these are:
