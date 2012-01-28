@@ -20,7 +20,7 @@ Includes are a powerful concept, but they can bite, too. Especially if your appl
 
 * If a target defines events, don't define tasks for the other phases in that target. Instead, put start and end tasks together in another target, and include that target. Do the same with before and after tasks.
 However, if you are sure that tasks in other phases really belong to this target only, you can (and should) define them in the same target as the events.
-* In principle, let all events in a target be related so they concern one specific thing. Split targets up into separate targets if you see two or more groups of events. However, don't do this if you are sure you will not reuse this target (but when are you sure?).
+* In principle, let all events in a target be related so they concern one specific thing. Split such a target up into separate targets if you see two or more groups of events, and then combine them using includes.
 * Create 'concrete' targets and 'abstract' targets. Concrete targets only contain includes, abstract targets define tasks. All events should be directed to concrete targets. This pattern allows you to easily enable or disable functionality, such as aspect oriented concerns.
 
 An analogy can be seen between some object oriented concepts and configuration:
@@ -31,4 +31,3 @@ An analogy can be seen between some object oriented concepts and configuration:
 * inheritance --- includes
 
 The analogy is of course far from complete. Object oriented programming is a far richer concept, with additional goals. But the analogy is good enough to apply some of the rules and patterns that apply to object oriented programming, especially if they help to avoid duplication.
-
