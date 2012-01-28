@@ -26,6 +26,7 @@ Attributes:
 
 * name: the name of the target
 * defaultcontroller: the name of the controller to use for invoke tasks, if no controller is specified there (optional)
+* abstract: a boolean; if true, this target cannot accept events directly but must be included in a concrete target (optional, default is false)
 
 `<target>` can have the following child nodes:
 
@@ -66,7 +67,7 @@ Multiple `<include>`s are processed in _reverse_ order. This is done to try to o
 
 If some to be included target A includes another target B, first target B is included in target A, and the result of this is then included. Circular references are not allowed.
 
-Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of their original target before they are included. At the same time,  their original `<target>` node might have no default controller specified. If this occurs, the receiving target's default controller is used, if set (and so on). After processing all includes, any invoke tasks without a controller are ignored.
+Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of their original target before they are included. At the same time,  their original `<target>` node might have no default controller specified. If this occurs, the receiving target's default controller is used, if set (and so on). If the include cascade produces tasks without controllers, a runtime exception is thrown. To prohibit this, set `abstract="true"` on the `<target>` node that contains the task.
 
 ## Defining tasks
 Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>` and `<render>`. The order of these nodes specifies the order of execution.
