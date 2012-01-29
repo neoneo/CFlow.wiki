@@ -19,7 +19,7 @@ CFlow is a new framework. Any feedback is greatly appreciated.
 
 # Getting started
 [Download](downloads) and [install](wiki/installation) CFlow.  
-Start by reading about [event handling](wiki/Event-handling). This should give you a good idea of how things work out of the box. Then check out [controllers](wiki/Controllers) and [views](wiki/Views), to learn about the building blocks. When you're ready, proceed to [configuration](wiki/Configuration), which will tell you how to wire things together. Don't forget to read about [debugging](wiki/Debugging) and [best practices](wiki/Best-practices).
+Start by reading about [events and tasks](wiki/Events-and-tasks). This should give you a good idea of how things work out of the box. Then check out [controllers](wiki/Controllers) and [views](wiki/Views), to learn about the building blocks. When you're ready, proceed to [configuration](wiki/Configuration), which will tell you how to wire things together. Don't forget to read about [debugging](wiki/Debugging) and [best practices](wiki/Best-practices).
 
 The following pages are provided for reference. If you want to know more, just check out the code itself.
 
