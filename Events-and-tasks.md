@@ -1,10 +1,20 @@
-In CFlow, everything happens within an event. In your configuration, or by convention, there are tasks associated with each event. These tasks are executed in order.
+In CFlow, everything happens within an event. In your configuration, or by convention, there are tasks associated with each event. These tasks are executed in sequence.
 
 An event has a target and a type. You can view the target as a category or group of events. The type is the name of the event.  
-For instance, there could be a target 'session' that has events 'login', 'logout', etc.
+For instance, there could be a target 'session' that has events 'login', 'logout'. The 'login' event could then have tasks like authentication and (if successful) displaying the main page of your application.
 
 When an event occurs, such as when a request is received, an `Event` object is created and populated. This object is passed from task to task. Tasks can put information on it that is then available to other tasks along the line.
 
+## Tasks
+There are 3 types of tasks:
+
+* Invoke tasks: these tasks invoke a method on a [controller](../wiki/Controllers).
+* Dispatch tasks: these tasks create a new event, which in turn executes the tasks associated with that event.
+* Render tasks: these tasks generate the output. These are the [views](../wiki/Views), in MVC terms.
+
+The invoke and render tasks implement the indivisible parts of your application, and each task knows only that which is needed to do its job. Specifically, it doesn't know anything about other tasks. So in order to do useful work, the tasks have to be wired together. This can be done using [configuration](../wiki/Configuration), where you describe the flow through your application, or conventions, where you describe nothing but instead use framework defaults.
+
+## Walkthrough
 To clarify things more, we'll now walk through the event handling using the framework conventions.
 
 In your Application.cfc, edit `onApplicationStart()`:
