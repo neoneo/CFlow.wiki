@@ -8,9 +8,9 @@ When an event occurs, such as when a request is received, an `Event` object is c
 ## Tasks
 There are 3 types of tasks:
 
-* Invoke tasks: these tasks invoke a method on a [controller](../wiki/Controllers).
-* Dispatch tasks: these tasks create a new event, which in turn executes the tasks associated with that event.
+* Invoke tasks: these tasks invoke a method on a [controller](../wiki/Controllers). This method receives the `Event` object, and can take data from it or put data back on it for subsequent tasks.
 * Render tasks: these tasks generate the output. These are the [views](../wiki/Views), in MVC terms.
+* Dispatch tasks: these tasks fire an event, which executes the tasks associated with that event. This new `Event` has all the data available up until that point. However, data appended during task execution for this new event isn't moved back to the originating `Event` object: data can only be passed in one direction in the event chain.
 
 The invoke and render tasks implement the indivisible parts of your application, and each task knows only that which is needed to do its job. Specifically, it doesn't know anything about other tasks. So in order to do useful work, the tasks have to be wired together. This can be done using [configuration](../wiki/Configuration), where you describe the flow through your application, or conventions, where you describe nothing but instead use framework defaults.
 
