@@ -1,4 +1,4 @@
-A view is a regular .cfm template, exactly like in old times. Including `<cfquery>` and `<cffile>`, among other tags that really shouldn't be available here. It would be nice if ColdFusion would make it possible to limit functionality in .cfm files. But for now, view developers will have to have discipline.
+A view is a regular .cfm template. Including `<cfquery>` and `<cffile>`, among other tags that really shouldn't be available here. It would be nice if ColdFusion would make it possible to limit functionality in .cfm files. But for now, view developers will have to have discipline.
 
 A view template has the following variables available to do its work:
 
