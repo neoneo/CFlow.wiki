@@ -27,4 +27,4 @@ The following pages are provided for reference. If you want to know more, just c
 * [The `Event` object](../wiki/Event-object)
 * [The `Response` object](../wiki/Response-object)
 
-Or just view [all available pages](_pages).
+Or just view [all available pages](../wiki/_pages).
