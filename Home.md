@@ -23,8 +23,8 @@ Start by reading about [events and tasks](wiki/Events-and-tasks). This should gi
 
 The following pages are provided for reference. If you want to know more, just check out the code itself.
 
-* [The `Context` object](Context-object)
-* [The `Event` object](Event-object)
-* [The `Response` object](Response-object)
+* [The `Context` object](../wiki/Context-object)
+* [The `Event` object](../wiki/Event-object)
+* [The `Response` object](../wiki/Response-object)
 
 Or just view [all available pages](_pages).
