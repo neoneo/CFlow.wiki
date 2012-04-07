@@ -111,17 +111,17 @@ When using the target and event attributes, the [`RequestStrategy`](../wiki/Requ
 
 Next to the tasks, you can use the following elementary programming constructs in your configuration. You probably should keep the use of these nodes to a minimum, but on the other hand, it allows you to keep the controller a little bit cleaner. Without these, you may sometimes find yourself including methods to your controller that you don't really want, or dispatching a lot of events to get some more elaborate logic working. These constructs are:
 
-## &lt;if&gt;
+### &lt;if&gt;
 This does what you expect. If the condition is true, child tasks are executed.
 Attributes:
 * condition: the condition to be evaluated (required). This is a regular ColdFusion expression that should return a boolean. Any variables that you use in the expression are looked up on the event object. It is advisable to use the CFML style operators (eq, neq, gt, lt, etc.).
 
-## &lt;else&gt;
+### &lt;else&gt;
 Used in `<if>`. This node has *no* child nodes. This works the same as `<cfif>` and `<cfelse>`, except that the closing tag is required since we're working in xml.
 Attributes:
 * condition: same as with `<if>`, except it's not required.
 
-## &lt;set&gt;
+### &lt;set&gt;
 Sets a parameter on the event object. This can be a literal value or a ColdFusion expression.
 Attributes:
 * [any name]: the value or expression to set on the event parameter with the attribute name. 
