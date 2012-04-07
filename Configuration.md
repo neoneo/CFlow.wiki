@@ -157,13 +157,13 @@ Let's define some tasks for a hello world application that needs authentication.
 	        </before>
 	        <event type="hello">
 	            <render view="hello" />
-                    <set dispatched="true" />
+                <set dispatched="true" />
 	            <dispatch event="goodbye" />
 	        </event>
 	        <event type="goodbye">
 	            <dispatch target="session" event="exit" />
-                    <if condition="dispatched"><!-- this will check the value of the dispatched variable set previously -->
-	                <render view="goodbye" />
+                    <if condition="dispatched">
+	                    <render view="goodbye" />
                     <else />
                         <render view="bogus" />
                     </if>
