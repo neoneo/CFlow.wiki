@@ -10,14 +10,18 @@ Returns the content type of the response: HTML, JSON or TEXT.
 ## void setType(required string)
 Sets the content type of the response: HTML, JSON or TEXT.
 
-## void write(required any)
+## void append(required any, string = "")
 Appends content to the response. The content must be a string, or be serializable to JSON.
+With the optional second argument you can specify the key under which the response object stores the content. You can use this key with the `write()` and `clear()` methods. This key does not have to be unique.
 
-## void clear()
-Deletes all content from the response.
+## void clear(string = "")
+Deletes content from the response. If no string or an empty string is passed, all content is cleared. Otherwise all content associated with the given key is cleared.
 
-## void render()
-Outputs the content to the page. It sets the content header with the corresponding mime-type. Then, depending on the content type, it does the following:
+## void write(string = "", boolean = true)
+Outputs content to the page. If a non-empty key string is passed, only the content associated with that key is written to the page. This is useful for views that assemble the output from other views.
+The second, boolean, argument specifies whether the content should be cleared after it is written. By default, it is true. If you pass false, subsequent calls to `write()` may output the same content again.
 
-* TEXT and HTML: all simple content (`IsSimpleValue()`) is concatenated and written to the output. Complex content like structs and arrays is ignored.
-* JSON: if there is exactly one content element in the response, serializes that element to JSON. If there are multiple content elements, it serializes them all in an array.
+Depending on the content type, it does the following:
+
+* TEXT and HTML: simple content (`IsSimpleValue()`) is concatenated and written to the output. Complex content like structs and arrays is ignored.
+* JSON: simple values are ignored. If there is exactly one complex content element in the response, that element is serialized to JSON. If there are multiple complex elements, it serializes them all in an array.
