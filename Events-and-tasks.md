@@ -6,7 +6,7 @@ For instance, there could be a target 'session' that has events 'login', 'logout
 When an event occurs, such as when a request is received, an `Event` object is created and populated. This object is passed from task to task. Tasks can put information on it that is then available to other tasks along the line.
 
 ## Tasks
-There are 3 types of tasks:
+There are 4 types of tasks:
 
 * Invoke tasks: these tasks invoke a method on a [controller](../wiki/Controllers). This method receives the `Event` object, and can take data from it or put data back on it for subsequent tasks.
 * Render tasks: these tasks generate the output. These are the [views](../wiki/Views), in MVC terms.
