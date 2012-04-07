@@ -25,3 +25,10 @@ Depending on the content type, it does the following:
 
 * TEXT and HTML: simple content (`IsSimpleValue()`) is concatenated and written to the output. Complex content like structs and arrays is ignored.
 * JSON: simple values are ignored. If there is exactly one complex content element in the response, that element is serialized to JSON. If there are multiple complex elements, it serializes them all in an array.
+
+## void appendHeader(required string, required string)
+Appends a header with the given name (first argument) and value (second argument). Headers are not output automatically, you have to call `writeHeaders()`.
+
+## void writeHeaders()
+Writes the response headers. Depending on the content type sets the content header (text/html, text/plain or application/json) and any headers set using `appendHeader()`.
+
