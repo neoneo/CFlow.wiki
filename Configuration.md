@@ -70,7 +70,7 @@ If some to be included target A includes another target B, first target B is inc
 Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of their original target before they are included. At the same time,  their original `<target>` node might have no default controller specified. If this occurs, the receiving target's default controller is used, if set (and so on). If the include cascade produces tasks without controllers, a runtime exception is thrown. To prohibit this, set `abstract="true"` on the `<target>` node that contains the task.
 
 ## Defining tasks
-Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>` and `<render>`. The order of these nodes specifies the order of execution.
+Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>`, `<render>` and `<redirect>`. Additionally, the nodes `<if>`, `<else>` and `<set>` allow you to use some elementary programming constructs. The order of these nodes specifies the order of execution.
 
 ### &lt;invoke&gt;
 Invokes a method on a controller.
@@ -96,7 +96,35 @@ This node can contain child task nodes. These are only executed if the dispatche
 Renders a view by including the corresponding template.
 Attributes:
 
-* template: the template to render. Leave out the .cfm extension, it is appended by the task. The task looks for the template using the view mapping (if set), in a directory with the name of the target.
+* view: the template to render. Leave out the .cfm extension, it is appended by the task. The task looks for the template using the view mapping (if set), in a directory with the name of the target.
+
+### &lt;redirect&gt;
+Performs a redirect (`<cflocation>`).
+Attributes:
+* permanent: when true, uses status code 301. Otherwise, a 302 is issued (default).
+* url: the url to redirect to. When url is present, the following attributes are ignored.
+* target: the target to redirect to. When specified, the event attribute is required.
+* event: the event to redirect to. If no target attribute is specified, the target is assumed to be the target this task is defined in.
+* parameters: a comma-separated list of parameter names available in the event to append on the url. You can optionally rename these parameters, by using the form "[newname]=[name]", where [name] is the variable name available on the event.
+
+When using the target and event attributes, the [`RequestStrategy`](../wiki/RequestStrategy-object) is used to construct the url.
+
+Next to the tasks, you can use the following elementary programming constructs in your configuration. You probably should keep the use of these nodes to a minimum, but on the other hand, it allows you to keep the controller a little bit cleaner. Without these, you may sometimes find yourself including methods to your controller that you don't really want, or dispatching a lot of events to get some more elaborate logic working. These constructs are:
+
+## &lt;if&gt;
+This does what you expect. If the condition is true, child tasks are executed.
+Attributes:
+* condition: the condition to be evaluated (required). This is a regular ColdFusion expression that should return a boolean. Any variables that you use in the expression are looked up on the event object. It is advisable to use the CFML style operators (eq, neq, gt, lt, etc.).
+
+## &lt;else&gt;
+Used in `<if>`. This node has *no* child nodes. This works the same as `<cfif>` and `<cfelse>`, except that the closing tag is required since we're working in xml.
+Attributes:
+* condition: same as with `<if>`, except it's not required.
+
+## &lt;set&gt;
+Sets a parameter on the event object. This can be a literal value or a ColdFusion expression.
+Attributes:
+* [any name]: the value or expression to set on the event parameter with the attribute name. 
 
 # Example
 Let's define some tasks for a hello world application that needs authentication. This allows us to use most of the features above.
@@ -111,32 +139,43 @@ Let's define some tasks for a hello world application that needs authentication.
 	        </start>
 	        <event type="failed">
 	             <invoke controller="global.Logger" method="write" />
-	             <render template="failed" />
+	             <redirect event="login" />
 	        </event>
+                <event type="login">
+                     <render view="login" />
+                </event>
 	    </target>
 	
 	    <target name="world" defaultcontroller="World">
 	        <include target="template" />
 	        <include target="session" />
+                <start>
+                    <set dispatched="false" />
+                </start>
 	        <before>
 	            <invoke controller="global.Logger" method="write" />
 	        </before>
 	        <event type="hello">
-	            <render template="hello" />
+	            <render view="hello" />
+                    <set dispatched="true" />
 	            <dispatch event="goodbye" />
 	        </event>
 	        <event type="goodbye">
 	            <dispatch target="session" event="exit" />
-	            <render template="goodbye" />
+                    <if condition="dispatched"><!-- this will check the value of the dispatched variable set previously -->
+	                <render view="goodbye" />
+                    <else />
+                        <render view="bogus" />
+                    </if>
 	        </event>
 	    </target>
 	
 	    <target name="template">
 	        <start>
-	            <render template="header" />
+	            <render view="header" />
 	        </start>
 	        <end>
-	            <render template="footer" />
+	            <render view="footer" />
 	        </end>
 	    </target>
 	</targets>
@@ -155,7 +194,7 @@ So you can mix configuration with convention, although it's probably not good pr
 # Reading the XML configuration
 For this, you use the `XmlReader` object. You just create one like so:
 
-    var reader = new cflow.request.XmlReader();
+    var reader = new cflow.request.XmlReader(application.context);
 
 You then point it to the directory where your xml files are located. So you don't point to individual files. The reader uses `ExpandPath()` so any path that can be resolved like this, is ok. The reader now reads all xml files in this directory and its subdirectories.
 
@@ -164,9 +203,9 @@ You then point it to the directory where your xml files are located. So you don'
 Xml files that do not have a `<targets>` or `<target>` root node are ignored. In the future, XMLSchema will be used for this.
 
 You can call `read()` multiple times to read files in different directories, if needed.  
-When all your configuration files are read, you call (assuming the `Context` object is available in `application.context`):
+When all your configuration files are read, you call:
 
-    reader.register(application.context);
+    reader.register();
 
 At this point, first all includes are processed. Then the reader creates all `Task` instances and registers them at the given context. In the process, all `Controller` instances are created as well, so all 'static' objects are now available and ready for use.
 
