@@ -9,7 +9,7 @@ This is a default request handling implementation, that gathers variables in the
 The method returns the `Response` object that contains all generated content.
 
 ## Response handleEvent(required string, required string, optional struct)
-This method starts the event handling routine. You can use this method if `handleRequest()` doesn't suit your needs, but a better approach is to employ a [`RequestStrategy`](../wiki/RequestStrategy).
+This method starts the event handling routine. You can use this method if `handleRequest()` doesn't suit your needs, but a better approach is to employ a [`RequestStrategy`](../wiki/RequestStrategy-object).
 
 Arguments:
 
