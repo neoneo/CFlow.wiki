@@ -63,11 +63,19 @@ Including another target occurs following these rules:
 
 Of course the last two rules don't apply if you only include a specific event (i.e. if there is an event attribute).
 
-With multiple `<include>`s, start tasks from the first `<include>` are executed first, followed by start tasks from the one after that, etc., and end tasks from the first `<include>` are executed last.
+With multiple `<include>`s, start tasks from the first `<include>` are executed first, followed by start tasks from the one after that, and so on. The same goes for before tasks. For after and end tasks, the order of execution is reversed: tasks from the first `<include>` are executed last.
 
 If some to be included target A includes another target B, first target B is included in target A, and the result of this is then included. Circular references are not allowed.
 
-Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of the receiving target after they are included. If the receiving target has no default controller specified, it should be included in another target (and so on), and have `abstract="true"` set on its `<target>` node. If the include cascade produces invoke nodes without controllers, an exception is thrown.
+Most nodes have optional attributes, that are evaluated as follows:
+
+* Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of the receiving target after the include cascade has been processed completely. If the receiving target has no default controller specified, it should be included in another target (and so on), and have `abstract="true"` set. If the include cascade produces invoke nodes without controllers, an exception is thrown.
+* Included `<dispatch>` and `<redirect>` nodes that have no target attribute will have this attribute set to the receiving target.
+* For included `<render>` nodes, the location of the view template depends on the phase that the node is defined in:
+    * for nodes defined in the start, before, after and end phases, the view template should be located in the folder of the target that originally defines the node.
+    * for nodes defined in an event, the view template should be located in the folder of the receiving target, i.e. after the include cascade is processed.
+    
+    This mechanism allows you to let targets inherit a common view template, and override other view templates.
 
 ## Defining tasks
 Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>`, `<render>` and `<redirect>`. Additionally, the nodes `<if>`, `<else>` and `<set>` allow you to use some elementary programming constructs. The order of these nodes specifies the order of execution.
