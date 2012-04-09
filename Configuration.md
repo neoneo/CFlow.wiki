@@ -67,7 +67,7 @@ With multiple `<include>`s, start tasks from the first `<include>` are executed 
 
 If some to be included target A includes another target B, first target B is included in target A, and the result of this is then included. Circular references are not allowed.
 
-Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of their original target before they are included. At the same time,  their original `<target>` node might have no default controller specified. If this occurs, the receiving target's default controller is used, if set (and so on). If the include cascade produces tasks without controllers, a runtime exception is thrown. To prohibit this, set `abstract="true"` on the `<target>` node that contains the task.
+Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of the receiving target after they are included. If the receiving target has no default controller specified, it should be included in another target (and so on), and have `abstract="true"` set on its `<target>` node. If the include cascade produces invoke nodes without controllers, an exception is thrown.
 
 ## Defining tasks
 Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>`, `<render>` and `<redirect>`. Additionally, the nodes `<if>`, `<else>` and `<set>` allow you to use some elementary programming constructs. The order of these nodes specifies the order of execution.
