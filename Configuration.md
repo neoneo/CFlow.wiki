@@ -63,7 +63,7 @@ Including another target occurs following these rules:
 
 Of course the last two rules don't apply if you only include a specific event (i.e. if there is an event attribute).
 
-Multiple `<include>`s are processed in _reverse_ order. This is done to try to obey the principle of least surprise. If they were processed in order, the first include would execute its start tasks last, following the rules above. Semantically, this doesn't seem right. Now, in reverse order, start tasks from the first `<include>` are executed first, followed by start tasks from the one after that, etc., and end tasks from the first `<include>` are executed last.
+With multiple `<include>`s, start tasks from the first `<include>` are executed first, followed by start tasks from the one after that, etc., and end tasks from the first `<include>` are executed last.
 
 If some to be included target A includes another target B, first target B is included in target A, and the result of this is then included. Circular references are not allowed.
 
