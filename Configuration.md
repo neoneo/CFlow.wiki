@@ -70,7 +70,7 @@ If some to be included target A includes another target B, first target B is inc
 Most nodes have optional attributes, that are evaluated as follows:
 
 * Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of the receiving target after the include cascade has been processed completely. If the receiving target has no default controller specified, it should be included in another target (and so on), and have `abstract="true"` set. If the include cascade produces invoke nodes without controllers, an exception is thrown.
-* Included `<dispatch>` and `<redirect>` nodes that have no target attribute will have this attribute set to the receiving target.
+* Included `<dispatch>` and `<redirect>` nodes that have no target attribute will have this attribute set to the receiving target after the include cascade is processed.
 * For included `<render>` nodes, the location of the view template depends on the phase that the node is defined in:
     * for nodes defined in the start, before, after and end phases, the view template should be located in the folder of the target that originally defines the node.
     * for nodes defined in an event, the view template should be located in the folder of the receiving target, i.e. after the include cascade is processed.
