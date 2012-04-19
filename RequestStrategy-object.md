@@ -2,14 +2,14 @@ If you want your urls to look different from the framework default, there are tw
 
 `RequestStrategy` is an interface that defines the following methods:
 
-* collectParameters(): this method is invoked by `Context` when it starts the request cycle. This method should return a struct with the keys: target (string), event (string) and parameters (struct). This tells the context which event to dispatch to start handling the request.
+* collectParameters(): this method is invoked by `Context` when it starts the request cycle. This method should return a struct with the parameters that you want available on the event object. Specifically, the context looks for the keys target (string) and event (string) in that struct. That tells the context which event to dispatch to start handling the request.
 * writeUrl(required string target, required string event, struct parameters): outputs a url. This method is made available in views, so this allows you to change the `RequestStrategy` at any time without affecting your current code, as long as you use this method everywhere.
 
-Your request strategy becomes active when you call:
+Your own request strategy implementation becomes active when you call:
 
     application.context.setRequestStrategy(requestStrategy);
 
 By default, the framework provides a strategy that does the following:
 
-* collectParameters merges the url and form scope, and looks for target and event variables in one of those scopes.
+* collectParameters merges the url and form scope.
 * writeUrl outputs urls of the form: index.cfm?target=[target]&event=[event] followed by the parameters, if any.
