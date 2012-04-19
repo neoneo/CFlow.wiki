@@ -24,3 +24,6 @@ Appends the data in the struct on the object. Existing data is not overwritten.
 
 ## Event clone()
 Returns a copy of the event. The clone's canceled state is reset (false).
+
+## void abort()
+Aborts event execution. This does not abort the request, control is given back to the caller (usually Application.cfc).
