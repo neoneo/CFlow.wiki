@@ -33,29 +33,24 @@ You can create tasks with the factory methods that `Context` provides, see below
 `Task` is an interface, so you can also create your own specific implementations.
 
 ## setDefaultTarget(required string)
-Sets the default target, used if no target is set explicitly.
+Sets the default target.
 
 ## setDefaultEvent(required string)
-Sets the default event type, used if no event type is set explicitly.
+Sets the default event type.
+
+The target and event defaults are used if no target and/ or event type is given, or if an event is dispatched that has no tasks defined for it (and implicit tasks is off). You can use this for the welcome page, which is probably the most common use case. Another use case is for handling unknown events gracefully, such as when people start typing in urls themselves.
+
+The default event is dispatched also if an event is dispatched during the request handling cycle.
+
+If an existing target is provided, but the event type is not defined, any start, before, after and end tasks are executed, since these are independent of the event type.
+
+By default, both default target and event type are an empty string, which means this feature is off.
 
 ## setImplicitTasks(required boolean)
-Sets whether to use CFlow conventions if an event is dispatched that is not defined. If false, and such an event is dispatched, nothing happens. Otherwise, when true, two `Task`s are created that are then executed.
+Sets whether to use CFlow conventions if an event is dispatched that is not defined. If false, and such an event is dispatched, nothing happens. Otherwise, when true, `Task`s are created according to the framework convention that are then executed.
 
 ## setControllerMapping(required string)
 Sets the (dot delimited) mapping that is used to find controllers. You don't have to set this, you can also provide the complete path in the configuration.
 
 ## setViewMapping(required string)
 Sets the (slash delimited) mapping that is used to find views (.cfm templates). Like the controller mapping, this is optional.
-
-## Task createInvokeTask(required string, required string)
-Creates an `InvokeTask`. Arguments:
-
-1. The controller name. This is combined with the controller mapping to locate the controller component.
-1. The method name to be invoked when this task executes.
-
-## Task createDispatchTask(required string, required string, boolean = true)
-Creates a `DispatchTask`. Arguments:
-
-1. The target name of the event to dispatch.
-1. The event type.
-1. If true, cancels the calling event when the dispatched event is canceled. This is the default.
