@@ -109,6 +109,7 @@ Attributes:
 ### &lt;redirect&gt;
 Performs a redirect (`<cflocation>`).
 Attributes:
+
 * permanent: when true, uses status code 301. Otherwise, a 302 is issued (default).
 * url: the url to redirect to. When url is present, the following attributes are ignored.
 * target: the target to redirect to. When specified, the event attribute is required.
@@ -122,17 +123,24 @@ Next to the tasks, you can use the following elementary programming constructs i
 ### &lt;if&gt;
 This does what you expect. If the condition is true, child tasks are executed.
 Attributes:
+
 * condition: the condition to be evaluated (required). This is a regular ColdFusion expression that should return a boolean. Any variables that you use in the expression are looked up on the event object. It is advisable to use the CFML style operators (eq, neq, gt, lt, etc.).
 
 ### &lt;else&gt;
 Used in `<if>`. This node has *no* child nodes. This works the same as `<cfif>` and `<cfelse>`, except that the closing tag is required since we're working in xml.
 Attributes:
+
 * condition: same as with `<if>`, except it's not required.
 
 ### &lt;set&gt;
 Sets a parameter on the event object. This can be a literal value or a ColdFusion expression.
 Attributes:
-* [any name]: the value or expression to set on the event parameter with the attribute name. 
+
+* [any name]: similar to `<cfset>`: the attribute name is the name of the parameter, and the attribute value is its value. By default the attribute value is taken as a string literal. If you prepend the value with a percentage sign, the value is evaluated as a ColdFusion expression. Any variables used in the expression are searched on the event object. For instance `<set fullname="%bean.getFirstName() & ' ' & bean.getLastName()">` requires a `bean` parameter to be available on the event object, and will set a new parameter `fullname` on it.
+Use %% to escape evaluation.
+* overwrite: a boolean (not required, default is true); if false, does not overwrite the parameter if it already exists.
+
+Note that, unfortunately, the overwrite attribute rules out the possibility of using 'overwrite' as a variable name using this node.
 
 # Example
 Let's define some tasks for a hello world application that needs authentication. This allows us to use most of the features above.
@@ -192,9 +200,9 @@ By including the session target in the world target, we've put everything that's
 For the case when access is allowed, it's not very difficult to follow the flow. To see the flow visualized, check out the [debugging page](../wiki/Debugging).
 
 ## Conventions
-In the goodbye event in the world target, an event 'exit' is dispatched on the session target. This event is not defined there, so what happens now depends on whether `setImplicitTasks(true)` was called on the `Context`. If so, then two tasks are created and executed, based on the framework convention. In this case, these are:
+In the goodbye event in the world target, an event 'exit' is dispatched on the session target. This event is not defined there, so what happens now depends on whether `setImplicitTasks(true)` was called on the `Context`. If so, then tasks are created and executed, based on the framework convention. In this case, these are:
 
-1. An invoke task that will invoke the method `exit()` on controller `session`. So the target name is used for the controller name, and the event type is used for the method name.
+1. An invoke task that will invoke the method `exit()` on controller `session`. So the target name is used for the controller name, and the event type is used for the method name. This task is only created if the controller component is found.
 1. A render task that will render the template session/exit.cfm. The target name is used for the directory (within the viewmapping set on the `Context` object), and the event type is the name of the template.
 
 So you can mix configuration with convention, although it's probably not good practice.
