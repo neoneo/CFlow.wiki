@@ -41,9 +41,9 @@ If you don't want any of this, you can also implement your own `RequestStrategy`
 Finally, `response.write()` outputs the generated content.
 
 ## Using conventions
-Since we're using conventions, and no configuration is defined, CFlow will now create two tasks for this event: an invoke task that will invoke a method on a controller; and a render task that will render a .cfm template.
+Since we're using conventions, and no configuration is defined, CFlow will now create tasks for this event: an invoke task that will invoke a method on a controller (if this controller can be found); and a render task that will render a .cfm template. The created tasks are cached.
 
-Let's suppose that we now have a target 'session' and event type 'login'. In this case, CFlow creates a controller instance of dot.delimited.mapping.session, and invokes the method `login()`. When this method returns, it will include /slash/delimited/mapping/login.cfm, which generates the output.
+Let's suppose that we have a target 'session' and event type 'login'. In this case, CFlow checks if a component exists at dot.delimited.mapping.session (and that it is a `Controller`). If so, it creates an instance of the component and invokes the method `login()` (which will throw an exception if it doesn't exist). After the method is done, it will include /slash/delimited/mapping/login.cfm, which generates the output.
 
 So, let's create those files:
 
