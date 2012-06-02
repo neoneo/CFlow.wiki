@@ -52,22 +52,26 @@ Defines tasks for the end phase. At most 1 node can be present.
 Includes tasks from another target.
 Attributes:
 
-* target: the name of the target to include tasks from (required)
-* event: the event type to include (optional). If no event attribute is present, the complete target is included, including all phases defined for it.
+* target: the name of the target to include tasks from.
+* event: the event type to include.
 
-Including another target occurs following these rules:
+Include nodes are allowed as child nodes in two places:
 
-* If the receiving target already has a definition for an event, the event is not included.
-* Start and before tasks from the included target are prepended to the existing start and before tasks, respectively.
-* After and end tasks are appended to any existing after and end tasks.
+* As a child node of `<target>`. In this case, you include a single event or all events and phases from the target. The target attribute is required, the event attribute is not. If no event attribute is present, the complete target is included, including all phases defined for it. Including tasks like this occurs following these rules:
 
-Of course the last two rules don't apply if you only include a specific event (i.e. if there is an event attribute).
+    * If the receiving target already has a definition for an event, the event is not included.
+    * Start and before tasks from the included target are prepended to the existing start and before tasks, respectively.
+    * After and end tasks are appended to any existing after and end tasks.
 
-With multiple `<include>`s, start tasks from the first `<include>` are executed first, followed by start tasks from the one after that, and so on. The same goes for before tasks. For after and end tasks, the order of execution is reversed: tasks from the first `<include>` are executed last.
+    Of course the last two rules don't apply if you only include a specific event (i.e. if there is an event attribute).
 
-If some to be included target A includes another target B, first target B is included in target A, and the result of this is then included. Circular references are not allowed.
+    With multiple `<include>`s, start tasks from the first `<include>` are executed first, followed by start tasks from the one after that, and so on. The same goes for before tasks. For after and end tasks, the order of execution is reversed: tasks from the first `<include>` are executed last.
 
-Most nodes have optional attributes, that are evaluated as follows:
+    If some to be included target A includes another target B, first target B is included in target A, and the result of this is then included. Circular references are not allowed.
+
+* As a child node of another task node. In this case, the include node is 'replaced by' the tasks of a single event. The target attribute is not required, the event attribute is. If no target is defined, the event is included from the current target.
+
+With both types of includes, the following rules apply to optional attributes of included tasks:
 
 * Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of the receiving target after the include cascade has been processed completely. If the receiving target has no default controller specified, it should be included in another target (and so on), and have `abstract="true"` set. If the include cascade produces invoke nodes without controllers, an exception is thrown.
 * Included `<dispatch>` and `<redirect>` nodes that have no target attribute will have this attribute set to the receiving target after the include cascade is processed.
@@ -78,7 +82,7 @@ Most nodes have optional attributes, that are evaluated as follows:
     This mechanism allows you to let targets inherit a common view template, and override other view templates.
 
 ## Defining tasks
-Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>`, `<render>` and `<redirect>`. Additionally, the nodes `<if>`, `<else>` and `<set>` allow you to use some elementary programming constructs. The order of these nodes specifies the order of execution.
+Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>`, `<render>` `<redirect>` and `<thread>`. Additionally, the nodes `<if>`, `<else>` and `<set>` allow you to use some elementary programming constructs. The order of these nodes specifies the order of execution.
 
 ### &lt;invoke&gt;
 Invokes a method on a controller.
@@ -118,7 +122,19 @@ Attributes:
 
 When using the target and event attributes, the [`RequestStrategy`](../wiki/RequestStrategy-object) is used to construct the url.
 
-Next to the tasks, you can use the following elementary programming constructs in your configuration. You probably should keep the use of these nodes to a minimum, but on the other hand, it allows you to keep the controller a little bit cleaner. Without these, you may sometimes find yourself including methods to your controller that you don't really want, or dispatching a lot of events to get some more elaborate logic working. These constructs are:
+### &lt;thread&gt;
+Runs tasks in a thread, terminates a thread or joins multiple threads.
+The attributes are a subset of the attributes for `<cfthread>`:
+
+* action: run/ terminate/ join.
+* name: the name of the thread, or in the case of join, a list of names.
+* priority: normal/ high/ low, applicable to run.
+* timeout: time in milliseconds to wait for threads being joined to finish.
+
+This task can contain child task nodes, but only in the case of action="run" (similar to `<cfthread>`). When the thread runs, the child tasks receive a deep copy of the event object for thread-safety. Properties that are put on that event object are only available to the tasks in the thread, and don't become available to the page thread unless the thread is joined later. Only properties that don't exist already at the time of joining are merged, so no overwrites. 
+Render tasks run without a problem, but their output is written to a deep copy of the response object and this object is not merged back to the page response object, due to complexities. It's a good idea to avoid render tasks in threads.
+
+Next to the tasks, you can use the following elementary programming constructs in your configuration. You probably should keep the use of these nodes to a minimum, but on the other hand, it allows you to keep the controller a little bit cleaner. Without these, you may sometimes find yourself including methods in your controller that you don't really want, or dispatching a lot of events to get some more elaborate logic working. These constructs are:
 
 ### &lt;if&gt;
 This does what you expect. If the condition is true, child tasks are executed.
