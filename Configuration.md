@@ -2,7 +2,7 @@ Configuring CFlow not only allows you to describe your application flow, but it 
 
 First, you get to define tasks for different phases. There are 5 phases, in order of execution: start, before, event, after and end.
 
-* start: these tasks are executed exactly once during the whole event handling cycle.
+* start: these tasks are executed exactly once during the whole event handling cycle (request).
 * before: these tasks are executed every time an event is dispatched on this target, but only if the event is not canceled in one of the start tasks.
 * event: these tasks are specific for a given event type. They are executed only for that particular event, provided the event is not canceled in one of the previous phases. 
 * after: these tasks are executed every time an event is dispatched on this target, if the event is not canceled in one of the previous phases.
@@ -10,7 +10,12 @@ First, you get to define tasks for different phases. There are 5 phases, in orde
 
 All this you can also do programmatically, by using the methods provided by [`Context`](../wiki/Context-object).
 
-The second nifty feature you get with configuration, is not available programmatically. You can include definitions from one target in another. These includes can be recursive: a target that is included may itself include yet another target, and so forth. See below at the `<include>` node description.
+The second nifty feature you get with configuration is not available programmatically. You can include definitions from one target in another. These includes can be recursive: a target that is included may itself include yet another target, and so forth. See below at the `<include>` node description.
+
+As a bonus, you get additional debugging information when you use configuration:
+
+* Redirects are delayed; instead the debug output is generated so you can see what happened until that point. The redirect itself is displayed as a hyperlink that you can click on to proceed as normal.
+* Exceptions in threads are notorious to debug, but not in CFlow. Provided threads are joined, all information generated inside the joined threads is merged in the debug output, including any exceptions. 
 
 # The XML dialect
 The XML reflects how tasks are executed by CFlow. Tasks are organized in targets (a 'category') and within those in events. Additionally there are the various phases as described above.
