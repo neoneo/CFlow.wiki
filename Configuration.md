@@ -14,8 +14,8 @@ The second nifty feature you get with configuration is not available programmati
 
 As a bonus, you get additional debugging information when you use configuration:
 
-* Redirects are delayed; instead the debug output is generated so you can see what happened until that point. The redirect itself is displayed as a hyperlink that you can click on to proceed as normal.
-* Exceptions in threads are notorious to debug, but not in CFlow. Provided threads are joined, all information generated inside the joined threads is merged in the debug output, including any exceptions. 
+* Redirects (defined with `<redirect>`) are delayed; instead the debug output is generated so you can see what happened until that point. The redirect itself is displayed as a hyperlink that you can click on to proceed as normal.
+* Exceptions in threads are notorious to debug, but not in CFlow. If threads (defined with `<thread>`) are joined, all information generated inside the joined threads is merged in the debug output, including any exceptions. 
 
 # The XML dialect
 The XML reflects how tasks are executed by CFlow. Tasks are organized in targets (a 'category') and within those in events. Additionally there are the various phases as described above.
