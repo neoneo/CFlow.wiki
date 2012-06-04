@@ -128,16 +128,15 @@ Attributes:
 When using the target and event attributes, the [`RequestStrategy`](../wiki/RequestStrategy-object) is used to construct the url.
 
 ### &lt;thread&gt;
-Runs tasks in a thread, terminates a thread or joins multiple threads.
-The attributes are a subset of the attributes for `<cfthread>`:
+Similar to `<cfthread>`. The attributes are the same:
 
-* action: run/ terminate/ join.
+* action: run/ terminate/ join/ sleep.
 * name: the name of the thread, or in the case of join, a list of names.
 * priority: normal/ high/ low, applicable to run.
 * timeout: time in milliseconds to wait for threads being joined to finish.
+* duration: time in milliseconds to sleep.
 
 This task can contain child task nodes, but only in the case of action="run" (similar to `<cfthread>`). When the thread runs, the child tasks receive a deep copy of the event object for thread-safety. Properties that are put on that event object are only available to the tasks in the thread, and don't become available to the page thread unless the thread is joined later. Only properties that don't exist already at the time of joining are merged, so no overwrites. 
-Render tasks run without a problem, but their output is written to a deep copy of the response object and this object is not merged back to the page response object, due to complexities. It's a good idea to avoid render tasks in threads.
 
 Next to the tasks, you can use the following elementary programming constructs in your configuration. You probably should keep the use of these nodes to a minimum, but on the other hand, it allows you to keep the controller a little bit cleaner. Without these, you may sometimes find yourself including methods in your controller that you don't really want, or dispatching a lot of events to get some more elaborate logic working. These constructs are:
 
