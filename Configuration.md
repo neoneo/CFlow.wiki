@@ -165,8 +165,7 @@ Attributes:
 Sets a parameter on the event object. This can be a literal value or a ColdFusion expression.
 Attributes:
 
-* [any name]: similar to `<cfset>`: the attribute name is the name of the parameter, and the attribute value is its value. By default the attribute value is taken as a string literal. If you prepend the value with a percentage sign, the value is evaluated as a ColdFusion expression. Any variables used in the expression are searched on the event object. For instance `<set fullname="%bean.getFirstName() & ' ' & bean.getLastName()">` requires a `bean` parameter to be available on the event object, and will set a new parameter `fullname` on it.
-Use %% to escape evaluation.
+* [any name]: similar to `<cfset>`: the attribute name is the name of the parameter, and the attribute value is its value. The attribute can be a string literal, or an expression. See [dynamic attributes](../wiki/Dynamic-attributes).
 * overwrite: a boolean (not required, default is true); if false, does not overwrite the parameter if it already exists.
 
 Note that, unfortunately, the overwrite attribute rules out the possibility of using 'overwrite' as a variable name using this node.
