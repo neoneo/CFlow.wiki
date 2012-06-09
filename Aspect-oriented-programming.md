@@ -12,7 +12,7 @@ An example of an 'around' advice:
             
             transaction {
                 var success = super.run(arguments.event, arguments.response);
-            }
+            };
 
             return success;
         }
