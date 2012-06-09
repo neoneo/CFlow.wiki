@@ -1,6 +1,6 @@
 Why was CFlow developed? There are already so many other frameworks around. No one needs this!
 
-Could be. And its probable that this framework will not be adopted by the ColdFusion masses like Fusebox or Mach-II. In the end, this is not important to me. I was not satisfied with the frameworks I looked at, for different reasons. 
+Could be. And it's probable that this framework will not be adopted by the ColdFusion masses like Fusebox or Mach-II. In the end, this is not important to me. I was not satisfied with the frameworks I looked at, for different reasons. 
 
 * For some frameworks the learning curve was too steep for me. I don't know if the learning curve for CFlow is steep for other people, but the concept feels very natural to me. I hope to you too.
 * Some frameworks have a lot of features that I don't need. I like it if something does what I want, not more. 
