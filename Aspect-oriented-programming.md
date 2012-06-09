@@ -35,4 +35,4 @@ It is possible that you need a particular advice all over the place, or you need
 However, if you follow this route, and you want the debug information to remain available, there is currently no other way but to extend the debug context during development.
 
 ## Debugging advice
-Decorating tasks with advice is the last thing that happens when the configuration is instantiated. This means that the debug context has no knowledge about that. Therefore, the debug output doesn't show anything about any advice, unless an exception occurs within an advice.
+Decorating tasks with advice is the last thing that happens when the configuration is instantiated. This means that the debug context has no knowledge about that. Therefore, the debug output doesn't show anything about any advice. Of course, `event.record()` is available within the advice, and exceptions are rendered as usual.
