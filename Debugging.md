@@ -2,16 +2,16 @@ Debugging is an integral part of developing software, and it should be made as e
 
 * The task hierarchy of the request, grouped into the execution phases (start, before, event, after, and end). If an event is canceled or dispatched, the corresponding tasks are displayed as children of the originating task. Laid out from top to bottom, you can follow the order of task execution easily.
 * Execution times of all tasks, making locating bottlenecks easy. Since well-designed tasks are atomic, this gives you a very detailed idea of the performance of your application.
-* Exception details, displayed within the task where the error occurred.
+* Exception details, displayed within the task where the error occurred. Exceptions within threads are displayed if the thread is joined by the page thread later.
 * Clear indication where an event is canceled.
 * Custom messages, with or without some data you want to see displayed.
 
-This output is enabled if you use a `DebugContext` object instead of a `Context` object. So in `onApplicationStart()`, you write:
+This output is enabled if you use the debug context object. So in `onApplicationStart()`, you write:
 
-    application.context = new cflow.request.DebugContext();
+    application.context = new cflow.request.debug.Context();
 
 ## Custom messages
-Often you will want to display intermediate results. To display those results, you put a message on the event. In debug mode, your controller receives a `DebugEvent` instance, which is a regular `Event` with an additional method `record()`. It accepts a string (the message, required) and a struct (optional). In the debug output, your message will appear at the position where you invoked `record()`. The struct you passed in will be dumped at the same spot.  
+Often you will want to display intermediate results. To display those results, you put a message on the event. In debug mode, the event object exposes an additional method `record()`. It accepts two arguments: the data you want to log, and optionally a message. In the debug output, your message will appear at the position where you invoked `record()`. The data you passed in will be dumped at the same spot.  
 An advantage of this approach is that you don't have to output those results in your view template, or even stop execution altogether, using `<cfabort>`. Displaying data in a loop used to be a hassle. This feature ensures that this information is now nicely laid out.
 
 Unfortunately, views have no access to the event object and can therefore not put messages in the debug output. The need for that should be little though, because views shouldn't contain much logic. However, debugging a view will be necessary sometimes, and you may have to resort to old tactics here. As a tip, use `<cfexit>` instead of `<cfabort>` when you need to stop the rendering process for some reason. This will leave the debug output available.
@@ -23,13 +23,13 @@ The [configuration page](../wiki/Configuration) includes this example configurat
 	<targets>
 	    <target name="session" defaultcontroller="Session">
 	        <start>
-	             <invoke method="authenticate">
+	             <invoke handler="authenticate">
 	                 <dispatch event="failed" />
 	             </invoke>
 	        </start>
 	        <event type="failed">
-	             <invoke controller="global.Logger" method="write" />
-	             <render template="failed" />
+	             <invoke controller="global.Logger" handler="write" />
+	             <render view="failed" />
 	        </event>
 	    </target>
 	
@@ -37,24 +37,24 @@ The [configuration page](../wiki/Configuration) includes this example configurat
 	        <include target="template" />
 	        <include target="session" />
 	        <before>
-	            <invoke controller="global.Logger" method="write" />
+	            <invoke controller="global.Logger" handler="write" />
 	        </before>
 	        <event type="hello">
-	            <render template="hello" />
+	            <render view="hello" />
 	            <dispatch event="goodbye" />
 	        </event>
 	        <event type="goodbye">
 	            <dispatch target="session" event="exit" />
-	            <render template="goodbye" />
+	            <render view="goodbye" />
 	        </event>
 	    </target>
 	
 	    <target name="template">
 	        <start>
-	            <render template="header" />
+	            <render view="header" />
 	        </start>
 	        <end>
-	            <render template="footer" />
+	            <render view="footer" />
 	        </end>
 	    </target>
 	</targets>
