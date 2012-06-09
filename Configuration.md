@@ -178,12 +178,12 @@ Let's define some tasks for a hello world application that needs authentication.
 	<targets>
 	    <target name="session" defaultcontroller="Session">
 	        <start>
-	             <invoke method="authenticate">
+	             <invoke handler="authenticate">
 	                 <dispatch event="failed" />
 	             </invoke>
 	        </start>
 	        <event type="failed">
-	             <invoke controller="global.Logger" method="write" />
+	             <invoke controller="global.Logger" handler="write" />
 	             <redirect event="login" />
 	        </event>
                 <event type="login">
@@ -198,7 +198,7 @@ Let's define some tasks for a hello world application that needs authentication.
                     <set dispatched="false" />
                 </start>
 	        <before>
-	            <invoke controller="global.Logger" method="write" />
+	            <invoke controller="global.Logger" handler="write" />
 	        </before>
 	        <event type="hello">
 	            <render view="hello" />
@@ -224,6 +224,7 @@ Let's define some tasks for a hello world application that needs authentication.
 	        </end>
 	    </target>
 	</targets>
+
 As you can see this is pretty readable.  
 By including the session target in the world target, we've put everything that's happening in this target behind authentication. Following the rules above, in the start phase, first template/header.cfm is rendered (defined in the template target), then the Session controller's `authenticate()` method is invoked. If authentication fails, it cancels the event and the task's child tasks are executed, in this case dispatching an event. This event invokes the `write()` method on the `global.Logger` controller, followed by rendering session/failed.cfm. After this, the end tasks (rendering template/footer) are (always) executed.  
 For the case when access is allowed, it's not very difficult to follow the flow. To see the flow visualized, check out the [debugging page](../wiki/Debugging).
