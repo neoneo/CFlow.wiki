@@ -13,4 +13,12 @@ Following the percentage sign, any ColdFusion expression may follow, for instanc
 
 Just make sure that the expression doesn't invalidate the XML document.
 
-You can escape the percentage sign by adding another.
+You can use functions:
+
+    <set userCount="%ArrayLen(users)" />
+    <set fullname="%bean.getFirstName() & ' ' & bean.getLastName()">
+
+Use %% to escape evaluation.
+
+Whether you should use dynamic attributes or not is a matter of taste. You probably shouldn't use them extensively, and in limited cases. Things like putting the user count on the event should be done by a controller, not in the configuration. However, one of the aims of CFlow is to keep the handlers in the controllers reusable (see [reasons](../wiki/Reasons)), which means, among other things, that they shouldn't have to know where to go to next, for instance. Using dynamic attributes, combined with `<if>` and `<else>` moves all knowledge of application flow out of the controllers.
+
