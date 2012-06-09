@@ -170,6 +170,12 @@ Attributes:
 
 Note that, unfortunately, the overwrite attribute rules out the possibility of using 'overwrite' as a variable name using this node.
 
+### &lt;task&gt;
+Adds a custom task to the flow. Attributes:
+
+* component: mapping to a task component. This component must implement `cflow.request.Task` (or extend an existing task).
+* all other attributes are passed to the constructor of the component as named arguments.
+
 # Example
 Let's define some tasks for a hello world application that needs authentication. This allows us to use most of the features above.
 
