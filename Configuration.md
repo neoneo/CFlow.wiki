@@ -6,11 +6,13 @@ First, you get to define tasks for different phases. There are 5 phases, in orde
 * before: these tasks are executed every time an event is dispatched on this target, but only if the event is not canceled in one of the start tasks.
 * event: these tasks are specific for a given event type. They are executed only for that particular event, provided the event is not canceled in one of the previous phases. 
 * after: these tasks are executed every time an event is dispatched on this target, if the event is not canceled in one of the previous phases.
-* end: these tasks are always executed exactly once, regardless of event canceling.
+* end: these tasks are always executed exactly once during the event handling cycle, regardless of event canceling.
 
 All this you can also do programmatically, by using the methods provided by [`Context`](../wiki/Context-object).
 
 The second nifty feature you get with configuration is not available programmatically. You can include definitions from one target in another. These includes can be recursive: a target that is included may itself include yet another target, and so forth. See below at the `<include>` node description.
+
+Third, aspect oriented programming becomes easy: every task is a potential join point. Read more about this [here](../wiki/Aspect-oriented-programming).
 
 As a bonus, you get additional debugging information when you use configuration:
 
@@ -89,12 +91,14 @@ With both types of includes, the following rules apply to optional attributes of
 ## Defining tasks
 Defining tasks within the above nodes (phases) is done with the nodes `<invoke>`, `<dispatch>`, `<render>` `<redirect>` and `<thread>`. Additionally, the nodes `<if>`, `<else>` and `<set>` allow you to use some elementary programming constructs. The order of these nodes specifies the order of execution.
 
+All tasks can become a join point (aspect oriented programming) when you specify the `advice` attribute. Read more about this [here](../wiki/Aspect-oriented-programming).
+
 ### &lt;invoke&gt;
-Invokes a method on a controller.
+Invokes a handler method on a controller.
 Attributes:
 
 * controller: the name of the controller (optional). If this attribute is not present, the default controller specified in the `<target>` node is used instead.
-* method: the name of the method to invoke (required).
+* handler: the name of the handler to invoke (required).
 
 This node can contain child task nodes. These are only executed if the event is canceled.
 
@@ -104,6 +108,8 @@ Attributes:
 
 * target: the target to dispatch the event on (optional). If not present, the target is the one this task is defined in.
 * event: the event type
+
+These attributes can be [dynamic](../wiki/Dynamic-attributes).
 
 If the dispatched event is canceled, the current event is also canceled.
 
@@ -123,7 +129,10 @@ Attributes:
 * url: the url to redirect to. When url is present, the following attributes are ignored.
 * target: the target to redirect to. When specified, the event attribute is required.
 * event: the event to redirect to. If no target attribute is specified, the target is assumed to be the target this task is defined in.
-* parameters: a comma-separated list of parameter names available in the event to append on the url. You can optionally rename these parameters, by using the form "[newname]=[name]", where [name] is the variable name available on the event.
+
+All remaining attributes become parameters on the url. Note that the formal attributes cannot be used as url parameters this way.
+
+All attributes except `permanent` can be [dynamic](../wiki/Dynamic-attributes).
 
 When using the target and event attributes, the [`RequestStrategy`](../wiki/RequestStrategy-object) is used to construct the url.
 
