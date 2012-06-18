@@ -1,6 +1,8 @@
-For every event, and in some other instances, a new `Event` object is created. Handling a request also begins with an event. Additionally, during the event handling other events can be dispatched, which leads to new `Event` instances.
+At the beginning of the request handling cycle, an `Event` object is created. All tasks defined for the event, and all events that are dispatched during the cycle, receive this same `Event` instance. This one `Event` instance is your companion during the request.
 
-You can use an `Event` object just like a struct in the event handlers in your controllers, to pass information on to subsequent tasks. The object itself is not passed to view templates. Views only receive a properties struct, obtained with `getProperties()`.
+An exception to this rule happens in the case of threads. CFlow has built-in support for threads, by means of the `<thread>` tag in the [configuration](../wiki/Configuration). A thread receives a copy of the event object for thread safety. When the thread finishes and is configured to join the page thread, the thread's event object is merged with the original event object (in the page thread), where items on the page thread's event object are never overwritten.
+
+You use the `Event` object just like a struct in the event handlers in your controllers, to pass information on to subsequent tasks. The object itself is not passed to view templates. Views only receive a properties struct, obtained with `getProperties()`.
 
 The `Event` object has the following methods:
 
