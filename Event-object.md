@@ -2,7 +2,7 @@ At the beginning of the request handling cycle, an `Event` object is created. Al
 
 An exception to this rule happens in the case of threads. CFlow has built-in support for threads, by means of the `<thread>` tag in the [configuration](../wiki/Configuration). A thread receives a copy of the event object for thread safety. When the thread finishes and is configured to join the page thread, the thread's event object is merged with the original event object (in the page thread), where items on the page thread's event object are never overwritten.
 
-You use the `Event` object just like a struct in the event handlers in your controllers, to pass information on to subsequent tasks. The object itself is not passed to view templates. Views only receive a properties struct, obtained with `getProperties()`.
+You use the `Event` object just like a struct in the event handlers in your controllers, to pass information on to subsequent tasks. The object itself is not passed to view templates. Views only receive the properties struct (merged with their variables scope), obtained with `getProperties()`.
 
 The `Event` object has the following methods:
 
