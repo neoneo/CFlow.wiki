@@ -71,3 +71,16 @@ When access is denied, the debug output looks as follows:
 ![Example debug output](http://neoneo.nl/png/github/cflow-example2.png)
 
 We see that the event is canceled and what happens afterwards, and also what doesn't happen (no before, event, and after phases).
+
+# Suppressing debug output partially or entirely
+By default, debug output is generated for every request. This includes requests that end with a redirect (defined with `<redirect>`): the redirect is delayed and instead a link is provided to the next page, so that you can inspect the application flow. This information would be lost if the redirect was actually issued.
+
+Especially in the redirect case, but also in general, you probably don't want the debug output to appear all the time. The debug context provides you with some control over when debug output should appear, by means of the `setDisplayOutput()` method. This method accepts a string:
+
+* always: debug output is always displayed (default).
+* noredirect: debug output is always displayed, except when the request ends with a redirect.
+* exception: debug output is only generated in the case of an exception.
+* never: debug output is never displayed (this is not very useful at the moment, but in the near future this option can be used to make the debug output available through other means such as e-mail or a log file).
+* [a number]: debug output is only generated if the request takes longer to process than the given number of milliseconds.
+
+In the case of a timeout argument, debug output will always be generated if an exception occurs, even if that happens within the set timeout. In other words, exceptions are never suppressed, unless you specify 'never'. If the timeout is exceeded, redirects will be displayed (delayed).
