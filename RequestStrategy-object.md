@@ -11,5 +11,5 @@ Your own request strategy implementation becomes active when you call:
 
 By default, the framework provides a strategy that does the following:
 
-* collectParameters merges the url and form scope.
+* collectParameters merges the url and form scope. Variables in the url scope take precedence.
 * writeUrl outputs urls of the form: index.cfm?target=[target]&event=[event] followed by the parameters, if any.
