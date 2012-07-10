@@ -25,7 +25,7 @@ Resets the canceled state of the event.
 Returns a struct containing all the data that is put on the object.
 
 ## void setProperties(required struct)
-Appends the data in the struct on the object. Existing data is not overwritten.
+Appends the data in the struct on the object. Existing data is not overwritten. You probably rarely need this method. Putting single properties on the object is most easily done by treating the object as a struct.
 
 ## void abort()
 Aborts event execution. This does not abort the request, control is given back to the caller (usually Application.cfc).
