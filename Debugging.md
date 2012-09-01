@@ -8,7 +8,7 @@ Debugging is an integral part of developing software, and it should be made as e
 
 This output is enabled if you use the debug context object. So in `onApplicationStart()`, you write:
 
-    application.context = new cflow.request.debug.Context();
+    application.context = new cflow.debug.Context();
 
 ## Custom messages
 Often you will want to display intermediate results. To display those results, you put a message on the event. In debug mode, the event object exposes an additional method `record()`. It accepts two arguments: the data you want to log, and optionally a message. In the debug output, your message will appear at the position where you invoked `record()`. The data you passed in will be dumped at the same spot.  
