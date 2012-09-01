@@ -1,13 +1,6 @@
-Controllers are the components that know where to get data from, and pass this on to the view for rendering. So these components should ideally be light weight and contain little logic. However, that's not something that CFlow fusses about.
+Controllers are the components that know where to get data from, and pass this on to the view for rendering. 
 
-There is only one instance of each controller. If ColdFusion had the notion, they would be static components. This means that the controller has no state pertaining to the request at hand. Its state is shared among all requests during the life of the context instance (which keeps them).
-
-## Dispatching events
-Each controller must extend `cflow.request.Controller`. Extending `Controller` gives your controller the ability to dispatch events using `dispatchEvent()`.
-
-This method expects 2 arguments: an event type (no target!), and an event object (usually the current event). The event that is dispatched in the event handling system has the same target as the event object that is passed. All data from the passed event object is forwarded to the new event.
-
-`dispatchEvent()` returns a boolean, which indicates if the event was successful (true) or canceled (false).
+There is only one instance of each controller. This means that the controller has no state pertaining to the request. Its state is shared among all requests during the life of the context instance (which keeps them).
 
 ## Event handlers
-Event handlers are public methods that require one argument: an event object. The method implementation then uses this event object to do what it's good at, which is hopefully exactly one well defined thing. If needed, it can put its results back on the event object, which makes it available for subsequent tasks.
+The controller contains event handlers, which are called by the context according to its configuration. The handler receives one argument: an event object. This object exposes some methods and contains all the information that was put on it by previous tasks or the context. The event handlers perform some action and (optionally) put results back on the event, which makes it available to subsequent tasks.
