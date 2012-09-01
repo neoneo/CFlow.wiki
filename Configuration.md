@@ -175,7 +175,7 @@ Note that, unfortunately, the overwrite attribute rules out the possibility of u
 ### &lt;task&gt;
 Adds a custom task to the flow. Attributes:
 
-* component: mapping to a task component. This component must implement `cflow.request.Task` (or extend an existing task).
+* component: mapping to a task component. This component must implement `cflow.Task` (or extend an existing task).
 * all other attributes are passed to the constructor of the component as named arguments.
 
 # Example
@@ -247,7 +247,7 @@ So you can mix configuration with convention, although it's probably not good pr
 # Reading the XML configuration
 For this, you use the `XmlReader` object. You just create one like so:
 
-    var reader = new cflow.request.XmlReader(application.context);
+    var reader = new cflow.XmlReader(application.context);
 
 You then point it to the directory where your xml files are located. So you don't point to individual files. The reader uses `ExpandPath()` so any path that can be resolved like this, is ok. The reader now reads all xml files in this directory and its subdirectories.
 
