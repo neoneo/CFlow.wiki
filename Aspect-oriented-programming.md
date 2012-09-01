@@ -1,12 +1,12 @@
 CFlow supports aspect oriented programming by making every task a potential join point. This means that you can attach one or more advice implementations to any task, which are run when the task executes. Although join-point models in other languages can be much more granular than this, it is still quite powerful and if you define your tasks carefully and keep them atomic, it is probably exactly what you need.
 
-In CFlow, an advice is nothing more than a decorator for a task. It should implement the `cflow.request.Task` interface, but it is easier to just extend `cflow.request.Advice`. In the `run()` method you implement whatever functionality you need executed.
+In CFlow, an advice is nothing more than a decorator for a task. It should implement the `cflow.Task` interface, but it is easier to just extend `cflow.Advice`. In the `run()` method you implement whatever functionality you need executed.
 
 The `run()` method is responsible for the call to the `run()` method of the task it decorates; it is up to you if the actual task is executed at all, or, if needed, multiple times. So you can create 'before', 'after' and 'around' advice by placing the call to the decorated task at the appropriate spot.
 
 An example of an 'around' advice:
 
-    component extends="cflow.request.Advice" {
+    component extends="cflow.Advice" {
 
         public boolean function run(required Event event, required Response response) {
             
@@ -19,7 +19,7 @@ An example of an 'around' advice:
 
     }
 
-As you can see, this advice wraps a transaction around the code that is executed by the actual task. Since we're extending cflow.request.Advice, we can call super to run the task. If you don't want to extend this component, you have to implement cflow.request.Task. CFlow then expects your init method to accept one argument: the task to be decorated.
+As you can see, this advice wraps a transaction around the code that is executed by the actual task. Since we're extending cflow.Advice, we can call super to run the task. If you don't want to extend this component, you have to implement cflow.Task. CFlow then expects your init method to accept one argument: the task to be decorated.
 
 The `run()` method returns a boolean. If it is true, event execution proceeds. In most cases you will just want to return whatever the decorated task returns, like in the example.
 
