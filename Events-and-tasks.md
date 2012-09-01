@@ -20,7 +20,7 @@ To clarify things more, we'll now walk through the event handling using the fram
 
 In your Application.cfc, edit `onApplicationStart()`:
 
-    application.context = new cflow.request.Context();
+    application.context = new cflow.Context();
     application.context.setImplicitTasks(true); // enable conventions
     application.context.setControllerMapping("dot.delimited.mapping");
     application.context.setViewMapping("/slash/delimited/mapping");
@@ -47,7 +47,7 @@ Let's suppose that we have a target 'session' and event type 'login'. In this ca
 
 So, let's create those files:
 
-    component extends="cflow.request.Controller" {
+    component {
     
         public void function login(required Event event) {
             // dummy code
@@ -58,8 +58,7 @@ So, let's create those files:
 
 Notice the following:
 
-* The controller extends `cflow.request.Controller`.
-* The `login()` method receives an argument `event`, which is the event object used to carry information from task to task. The method returns void.
+* The `login()` handler receives an argument `event`, which is the event object used to carry information from task to task. The method returns void.
 * You can use this object just like a struct and put extra information on it.
 
 The view could be something like this:
@@ -76,7 +75,7 @@ All parameters available on the event object are available in the view template 
 
 Let's extend the session controller a little bit and allow access based on some condition. If access is denied, then we want something else to happen.
 
-    component extends="cflow.request.Controller" {
+    component {
     
         public void function login(required Event event) {
             if (!arguments.event.allowAccess) {
