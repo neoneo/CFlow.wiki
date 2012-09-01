@@ -5,6 +5,7 @@ Debugging is an integral part of developing software, and it should be made as e
 * Exception details, displayed within the task where the error occurred. Exceptions within threads are displayed if the thread is joined by the page thread later.
 * Clear indication where an event is canceled.
 * Custom messages, with or without some data you want to see displayed.
+* All of the above also applies to threads (using `<thread>` in the configuration), as long as the thread is joined.
 
 This output is enabled if you use the debug context object. So in `onApplicationStart()`, you write:
 
