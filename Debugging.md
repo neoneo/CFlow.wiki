@@ -13,7 +13,7 @@ This output is enabled if you use the debug context object. So in `onApplication
 
 ## Custom messages
 Often you will want to display intermediate results. To display those results, you put a message on the event. In debug mode, the event object exposes an additional method `record()`. It accepts two arguments: the data you want to log, and optionally a message. In the debug output, your message will appear at the position where you invoked `record()`. The data you passed in will be dumped at the same spot.  
-An advantage of this approach is that you don't have to output those results in your view template, or even stop execution altogether, using `<cfabort>`. Displaying data in a loop used to be a hassle. This feature ensures that this information is now nicely laid out.
+An advantage of this approach is that you don't have to output those results in your view template, or even stop execution altogether, using `<cfabort>`.
 
 Unfortunately, views have no access to the event object and can therefore not put messages in the debug output. The need for that should be little though, because views shouldn't contain much logic. However, debugging a view will be necessary sometimes, and you may have to resort to old tactics here. As a tip, use `<cfexit>` instead of `<cfabort>` when you need to stop the rendering process for some reason. This will leave the debug output available.
 
@@ -23,12 +23,18 @@ The example on the [configuration page](../wiki/Configuration) would result in d
 ![Example debug output](http://neoneo.nl/png/github/cflow-example1.png)
 
 # Suppressing debug output partially or entirely
-By default, debug output is generated for every request. This includes requests that end with a redirect (defined with `<redirect>`): the redirect is delayed and instead a link is provided to the next page, so that you can inspect the application flow. This information would be lost if the redirect was actually issued.
+By default, debug output is generated and displayed for every request. To only show debug output to a whitelist of ip's, use the remoteAddresses property:
 
-Especially in the redirect case, but also in general, you probably don't want the debug output to appear all the time. The debug context provides you with some control over when debug output should appear, by means of the generateOutput property. Its setter accepts a string:
+    application.context.setRemoteAddresses(["127.0.0.1", "::1"]);
+
+Further, you can suppress the output based on the server name (as in `cgi.server_name`) that received the request so that people viewing your site on another domain will never see it:
+
+    application.context.setServerName("localhost");
+
+You can also suppress display output in certain cases, using the generateOutput property. Its setter accepts one of the following strings:
 
 * always: debug output is always generated (default).
-* noredirect: debug output is always generated, except when the request ends with a redirect.
+* noredirect: debug output is always generated, except when the request ends with a redirect (the redirect is followed instead of delayed).
 * exception: debug output is only generated in the case of an exception.
 * never: debug output is never generated (this is not very useful at the moment).
 * [a number]: debug output is only generated if the event cycle takes longer to process than the given number of milliseconds.
@@ -70,7 +76,7 @@ If you just want to send the output to an e-mail address, it's easier to extend 
 
 The method returns an empty string, so no debug output is actually displayed on the page itself. This is nice if you want to receive reports of usage by non-technical users.
 
-Combined with the `generateOutput` property, this can be quite powerful. For instance: 
+Combined with the generateOutput property, this can be quite powerful. For instance: 
 
     application.context.setGenerateOutput(200);
 
