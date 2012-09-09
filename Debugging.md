@@ -7,9 +7,9 @@ Debugging is an integral part of developing software, and it should be made as e
 * Custom messages, with or without some data you want to see displayed.
 * All of the above also applies to threads (using `<thread>` in the configuration), as long as the thread is joined.
 
-This output is enabled if you use the debug context object. So in `onApplicationStart()`, you write:
+This output is enabled if you use the debug context object:
 
-    application.context = new cflow.debug.Context();
+    application.context = new cflow.debug.DebugContext();
 
 ## Custom messages
 Often you will want to display intermediate results. To display those results, you put a message on the event. In debug mode, the event object exposes an additional method `record()`. It accepts two arguments: the data you want to log, and optionally a message. In the debug output, your message will appear at the position where you invoked `record()`. The data you passed in will be dumped at the same spot.  
@@ -44,13 +44,13 @@ In the case of a timeout argument, debug output will always be generated if an e
 # Other uses of debug information
 By default, debug information is displayed at the end of the generated content (in case of html output, within the body). This is not the only thing you can do with it. It is in fact quite easy to extend the default functionality so that instead of displaying the output, it is sent to a dedicated inbox. Another use case is storing the debug information in a database for later analysis.
 
-The default functionality is implemented in `DefaultOutputStrategy` (in the debug folder). This component implements the `OutputStrategy` interface. You can write your own strategy and tell the context to use it instead:
+The default functionality is implemented in `DefaultDebugOutputStrategy` (in the debug folder). This component implements the `DebugOutputStrategy` interface. You can write your own strategy and tell the context to use it instead:
 
-    application.context.setOutputStrategy(myOutputStrategy);
+    application.context.setDebugOutputStrategy(myDebugOutputStrategy);
 
 The `generate()` method receives an array of debug messages, which are structs. The method returns a string. This string is actually appended to the response. So, for example, in order to see what's in the array, you could write the following function inside your strategy component:
 
-    component implements="cflow.debug.OutputStrategy" {
+    component implements="cflow.debug.DebugOutputStrategy" {
         public string function generate(required array messages) {
             savecontent variable="local.output" {
                 WriteDump(arguments.messages);
@@ -63,7 +63,7 @@ Now you know what's inside, you can write other logic against this array.
 
 If you just want to send the output to an e-mail address, it's easier to extend the default implementation and call super like this:
 
-    component extends="cflow.debug.DefaultOutputStrategy" {
+    component extends="cflow.debug.DefaultDebugOutputStrategy" {
         public string function generate(required array messages) {
             var output = super.generate(arguments.messages);
             // send e-mail (Railo specific)
@@ -83,4 +83,4 @@ Combined with the generateOutput property, this can be quite powerful. For insta
 will now send you an e-mail for every exception and every request that took more than 200 ms. Nice!
 
 ## Be careful in production
-The overhead in collecting debug information is (probably) not very big, but it's there. So don't use the debug context in production without thinking.
+The overhead in collecting debug information is not very big, but it's there. So don't use the debug context in production without thinking.
