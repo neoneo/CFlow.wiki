@@ -8,10 +8,10 @@ An example of an 'around' advice:
 
     component extends="cflow.Advice" {
 
-        public boolean function run(required Event event, required Response response) {
+        public boolean function run(required Event event) {
             
             transaction {
-                var success = super.run(arguments.event, arguments.response);
+                var success = super.run(arguments.event);
             };
 
             return success;
