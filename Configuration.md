@@ -147,7 +147,19 @@ Similar to `<cfthread>`. The attributes are the same:
 
 This task can contain child task nodes, but only in the case of action="run". When the thread runs, the child tasks receive a deep copy of the event object for thread-safety. Properties that are put on that event object are only available to the tasks in the thread, and don't become available to the page thread unless the thread is joined later. Properties of event objects in threads that have completed at the time of joining are merged onto the page event. Existing properties on the page thread's event object are not overwritten.
 
-The [Event object](../wiki/Event-object) of a thread knows if the page thread is (still) waiting to join the thread (using `<thread action="join" />`) by means of the `willRejoin()` method of the event. 
+The [Event object](../wiki/Event-object) of a thread knows if the page thread is (still) waiting to join the thread (using `<thread action="join" />`) by means of the `willRejoin()` method of the event.
+
+### &lt;cancel&gt;
+Cancels the event (same as `event.cancel()`).
+
+### &lt;abort&gt;
+Aborts the event cycle (same as `event.abort()`).
+
+### &lt;task&gt;
+Adds a custom task to the flow. Attributes:
+
+* component: mapping to a task component. This component must implement `cflow.Task` (or extend an existing task).
+* all other attributes are passed to the constructor of the component as named arguments.
 
 Next to the tasks, you can use the following elementary programming constructs in your configuration. You probably should keep the use of these nodes to a minimum, but on the other hand, it allows you to keep the controller a little bit cleaner. Without these, you may sometimes find yourself including methods in your controller that you don't really want, or dispatching a lot of events to get some more elaborate logic working. These constructs are:
 
@@ -171,12 +183,6 @@ Attributes:
 * overwrite: a boolean (not required, default is true); if false, does not overwrite the parameter if it already exists.
 
 Note that, unfortunately, the overwrite attribute rules out the possibility of using 'overwrite' as a variable name using this node.
-
-### &lt;task&gt;
-Adds a custom task to the flow. Attributes:
-
-* component: mapping to a task component. This component must implement `cflow.Task` (or extend an existing task).
-* all other attributes are passed to the constructor of the component as named arguments.
 
 # Example
 Let's define some tasks for a hello world application that needs authentication. This allows us to use most of the features above.
