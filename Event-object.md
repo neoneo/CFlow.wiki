@@ -7,10 +7,16 @@ You use the `Event` object just like a struct in the event handlers in your cont
 The `Event` object has the following methods:
 
 ## string getTarget()
-Returns the target of the event.
+Returns the current target of the event. That is, it returns the target of the event that is currently being handled. If you need the original target (the one that the cycle started out with), use `getOriginalTarget()`.
 
 ## string getType()
-Returns the event type.
+Returns the current event type. The original type is available using `getOriginalType()`.
+
+## string getOriginalTarget()
+Returns the target that started the request cycle.
+
+## string getOriginalType()
+Returns the event type that started the request cycle.
 
 ## void cancel()
 Cancels the event, and stops subsequent task execution for this event.
