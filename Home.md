@@ -13,7 +13,6 @@ Strong points:
 Of course, all things have their weaker points:
   
 * CFlow's event mechanism allows you (forces you even) to keep things separate (loose coupling). However, if you have many events, especially if events dispatch events, keeping an overview becomes harder. You have to design your configuration carefully, and test individual parts separately, before moving on to combine events. Follow [best practices](wiki/Best-practices) and use the [debug information](wiki/Debugging) facility.
-* No big real world applications have been built with CFlow yet (update: that's changing right now!).
 
 CFlow is a new framework. Any feedback is greatly appreciated.
 
