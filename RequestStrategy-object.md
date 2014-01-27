@@ -9,7 +9,9 @@ Your own request strategy implementation becomes active when you call:
 
     application.context.setRequestStrategy(requestStrategy);
 
-By default, the framework provides a strategy that does the following:
+By default, the framework provides a strategy (`DefaultRequestStrategy`) that does the following:
 
 * collectParameters merges the url and form scope. Variables in the url scope take precedence.
 * writeUrl outputs urls of the form: index.cfm?target=[target]&event=[event] followed by the parameters, if any.
+
+A second request strategy implementation is the `PathInfoRequestStrategy`, which picks up the target and event from the `path_info`. Additionally, this request strategy supports [REST](../wiki/REST).
