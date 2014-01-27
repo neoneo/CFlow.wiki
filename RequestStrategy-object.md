@@ -14,4 +14,6 @@ By default, the framework provides a strategy (`DefaultRequestStrategy`) that do
 * collectParameters merges the url and form scope. Variables in the url scope take precedence.
 * writeUrl outputs urls of the form: index.cfm?target=[target]&event=[event] followed by the parameters, if any.
 
-A second request strategy implementation is the `PathInfoRequestStrategy`, which picks up the target and event from the `path_info`. Additionally, this request strategy supports [REST](../wiki/REST).
+A second request strategy implementation is the `PathInfoRequestStrategy`, which picks up the target and event from the `path_info` variable. The last part of the path is the event, all that precedes is the target. For example, in '/users/stuff/list', 'list' will be the event, and 'users/stuff' will be the target. Notice that the target has no leading slash (otherwise this slash would be needed for all targets).
+
+Additionally, this request strategy supports [REST](../wiki/REST).
