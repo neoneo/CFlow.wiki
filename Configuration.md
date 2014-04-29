@@ -1,18 +1,20 @@
 Configuring CFlow not only allows you to describe your application flow, but it also adds some nice features.
 
-First, you get to define tasks for different phases. There are 5 phases, in order of execution: start, before, event, after and end.
+First, you get to define tasks for different phases. There are 3 phases, in order of execution: start,  event and end.
 
 * start: these tasks are executed exactly once during the whole event handling cycle (request).
-* before: these tasks are executed every time an event is dispatched on this target, but only if the event is not canceled in one of the start tasks.
-* event: these tasks are specific for a given event type. They are executed only for that particular event, provided the event is not canceled in one of the previous phases. 
-* after: these tasks are executed every time an event is dispatched on this target, if the event is not canceled in one of the previous phases.
+* event: these tasks are specific for a given event type. They are executed only for that particular event, provided the event is not canceled in the start phase. 
 * end: these tasks are always executed exactly once during the event handling cycle, regardless of event canceling.
+
+Note: previously, there were two additional phases, before and after, which were run around each event. In practice this seemed not very useful so it was removed.
+
+Second, you can make events private or public. Only public events can be called by a request. Private events can only be dispatched by your application (either in code or in configuration).
 
 All this you can also do programmatically, by using the methods provided by [`Context`](../wiki/Context-object).
 
-The second nifty feature you get with configuration is not available programmatically. You can include definitions from one target in another. These includes can be recursive: a target that is included may itself include yet another target, and so forth. See below at the `<include>` node description.
+The third nifty feature you get with configuration is not available programmatically. You can include definitions from one target in another. These includes can be recursive: a target that is included may itself include yet another target, and so forth. See below at the `<include>` node description.
 
-Third, aspect oriented programming becomes easy: every task is a potential join point. Read more about this [here](../wiki/Aspect-oriented-programming).
+Fourth, aspect oriented programming becomes easy: every task is a potential join point. Read more about this [here](../wiki/Aspect-oriented-programming).
 
 As a bonus, you get additional debugging information when you use configuration:
 
@@ -40,17 +42,12 @@ Attributes:
 ## &lt;start&gt;
 Defines tasks for the start phase. At most 1 node can be present.
 
-## &lt;before&gt;
-Defines tasks for the before phase. At most 1 node can be present.
-
 ## &lt;event&gt;
 Defines targets for an event on this target. For each event there will be a node.
 Attributes:
 
 * type: the event type (required)
-
-## &lt;after&gt;
-Defines tasks for the after phase. At most 1 node can be present.
+* access: 'private' or 'public' (optional, default is 'public'). Sets the access level for this event. Public events can be dispatched from everywhere, private events only from within the application.
 
 ## &lt;end&gt;
 Defines tasks for the end phase. At most 1 node can be present.
@@ -67,12 +64,12 @@ Include nodes are allowed as child nodes in two places:
 * As a child node of `<target>`. In this case, you include a single event or all events and phases from the target. The target attribute is required, the event attribute is not. If no event attribute is present, the complete target is included, including all phases defined for it. Including tasks like this occurs following these rules:
 
     * If the receiving target already has a definition for an event, the event is not included.
-    * Start and before tasks from the included target are prepended to the existing start and before tasks, respectively.
-    * After and end tasks are appended to any existing after and end tasks.
+    * Start tasks from the included target are prepended to the existing start and before tasks, respectively.
+    * End tasks are appended to any existing after and end tasks.
 
     Of course the last two rules don't apply if you only include a specific event (i.e. if there is an event attribute).
 
-    With multiple `<include>`s, start tasks from the first `<include>` are executed first, followed by start tasks from the one after that, and so on. The same goes for before tasks. For after and end tasks, the order of execution is reversed: tasks from the first `<include>` are executed last.
+    With multiple `<include>`s, start tasks from the first `<include>` are executed first, followed by start tasks from the one after that, and so on. For end tasks, the order of execution is reversed: tasks from the first `<include>` are executed last.
 
     If some to be included target A includes another target B, first target B is included in target A, and the result of this is then included. Circular references are not allowed.
 
@@ -83,7 +80,7 @@ With both types of includes, the following rules apply to optional attributes of
 * Included `<invoke>` nodes that have no controller attribute will have this attribute set to the default controller of the receiving target after the include cascade has been processed completely. If the receiving target has no default controller specified, it should be included in another target (and so on), and have `abstract="true"` set. If the include cascade produces invoke nodes without controllers, an exception is thrown.
 * Included `<dispatch>` and `<redirect>` nodes that have no target attribute will have this attribute set to the receiving target after the include cascade is processed.
 * For included `<render>` nodes, the location of the view template depends on the phase that the node is defined in:
-    * for nodes defined in the start, before, after and end phases, the view template should be located in the folder of the target that originally defines the node.
+    * for nodes defined in the start and end phases, the view template should be located in the folder of the target that originally defines the node.
     * for nodes defined in an event, the view template should be located in the folder of the receiving target, i.e. after the include cascade is processed.
     
     This mechanism allows you to let targets inherit a common view template, and override other view templates.
@@ -134,7 +131,7 @@ All remaining attributes become parameters on the url. Note that the formal attr
 
 All attributes except `permanent` can be [dynamic](../wiki/Dynamic-attributes).
 
-When using the target and event attributes, the [`RequestStrategy`](../wiki/RequestStrategy-object) is used to construct the url.
+When using the target and event attributes, the [`EndPoint`](../wiki/EndPoint-object) is used to construct the url.
 
 ### &lt;thread&gt;
 Similar to `<cfthread>`. The attributes are the same:
@@ -145,7 +142,7 @@ Similar to `<cfthread>`. The attributes are the same:
 * timeout: time in milliseconds to wait for threads being joined to finish.
 * duration: time in milliseconds to sleep.
 
-This task can contain child task nodes, but only in the case of action="run". When the thread runs, the child tasks receive a deep copy of the event object for thread-safety. Properties that are put on that event object are only available to the tasks in the thread, and don't become available to the page thread unless the thread is joined later. Properties of event objects in threads that have completed at the time of joining are merged onto the page event. Existing properties on the page thread's event object are not overwritten.
+This task can contain child task nodes, but only in the case of action="run". When the thread runs, the child tasks receive a deep copy of the event object for thread-safety. Properties that are put on that event object are only available to the tasks in the thread, and don't become available to the page thread unless the thread is joined later. Properties of event objects in threads that have completed at the time of joining are merged onto the page event. Existing properties on the page thread's event object take precedence.
 
 The [Event object](../wiki/Event-object) of a thread knows if the page thread is (still) waiting to join the thread (using `<thread action="join" />`) by means of the `willRejoin()` method of the event.
 
@@ -210,9 +207,6 @@ Let's define some tasks for a hello world application that needs authentication.
                 <start>
                     <set dispatched="false" />
                 </start>
-	        <before>
-	            <invoke controller="global.Logger" handler="write" />
-	        </before>
 	        <event type="hello">
 	            <render view="hello" />
                 <set dispatched="true" />
