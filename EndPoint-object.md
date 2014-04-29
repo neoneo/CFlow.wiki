@@ -3,17 +3,17 @@ If you want your urls to look different from the framework default, there are tw
 `EndPoint` is an interface that defines the following methods:
 
 * collectParameters(): this method is invoked by `Context` when it starts the request cycle. This method should return a struct with the parameters that you want available on the event object. Specifically, the context looks for the keys target (string) and event (string) in that struct. That tells the context which event to dispatch to start handling the request.
-* writeUrl(required string target, required string event, struct parameters): outputs a url. This method is made available in views, so this allows you to change the `RequestStrategy` at any time without affecting your current code, as long as you use this method everywhere.
+* createUrl(required string target, required string event, struct parameters): outputs a url. `EndPoint` is made available in views, so as long as you use this method everywhere you need a url, you can swap endpoints without trouble.
 
-Your own endpoint implementation becomes active when you call:
+Your own endpoint implementation becomes active when you set it on the context:
 
     application.context.setEndPoint(endpoint);
 
 By default, the framework provides a strategy (`DefaultEndPoint`) that does the following:
 
 * collectParameters merges the url and form scope. Variables in the url scope take precedence.
-* writeUrl outputs urls of the form: index.cfm?target=[target]&event=[event] followed by the parameters, if any.
+* createUrl outputs urls of the form: index.cfm?target=[target]&event=[event] followed by the parameters, if any.
 
 A second request strategy implementation is the `PathInfoEndPoint`, which picks up the target and event from the `path_info` variable. The last part of the path is the event, all that precedes is the target. For example, in '/users/stuff/list', 'list' will be the event, and 'users/stuff' will be the target. Notice that the target has no leading slash (otherwise this slash would be needed for all targets).
 
-Additionally, this request strategy supports [REST](../wiki/REST).
+Additionally, this endpoint supports [REST](../wiki/REST).
