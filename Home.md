@@ -6,7 +6,7 @@ Strong points:
 * No requirements about what your urls should look like. Whether you use SES urls, which parameter names you use, CFlow doesn't really care. It's in your hands.
 * Conventions-based if you want to, detailed [configuration](wiki/Configuration) if you need to.
 * Programmatic configuration from the ground up, you don't have to use the provided XML dialect. If you want, you roll your own configuration format.
-* Additional 'phases' in request handling: start, before, after and end.
+* Start and end 'phases' run tasks at the beginning and end of the request cycle.
 * [Debug information](wiki/Debugging) that really provides insight in what is happening in your app.
 * Straightforward object model. Check out the code!
 
