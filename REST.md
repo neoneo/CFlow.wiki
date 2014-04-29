@@ -1,8 +1,8 @@
-Enabling REST for your application is easy using the `PathInfoRequestStrategy`:
+Enabling REST for your application is easy using the `PathInfoEndPoint`:
 
-    var rs = new cflow.PathInfoRequestStrategy();
-    rs.setRestPaths(["/api"]);
-    application.context.setRequestStrategy(rs);
+    var ep = new cflow.PathInfoEndPoint();
+    ep.setRestPaths(["/api"]);
+    application.context.setEndPoint(ep);
 
 `setRestPaths()` accepts an array of paths. If the `cgi.path_info` variable starts with one of these paths, the request is handled as follows:
 
