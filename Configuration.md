@@ -245,15 +245,15 @@ In the goodbye event in the world target, an event 'exit' is dispatched on the s
 So you can mix configuration with convention, although it's probably not good practice.
 
 # Reading the XML configuration
-For this, you use the `XmlReader` object. You just create one like so:
+For this, you use the `XMLReader` object. You just create one like so:
 
-    var reader = new cflow.XmlReader(application.context);
+    var reader = new cflow.XMLReader(application.context);
 
-You then point it to the directory where your xml files are located. So you don't point to individual files. The reader uses `ExpandPath()` so any path that can be resolved like this, is ok. The reader now reads all xml files in this directory and its subdirectories.
+You then point it to the directory where your XML files are located. So you don't point to individual files. The reader uses `ExpandPath()` so any path that can be resolved like this, is ok. The reader now reads all XML files in this directory and its subdirectories.
 
     reader.read("/directory/on/filesystem");
 
-Xml files that do not have a `<targets>` or `<target>` root node are ignored. In the future, XMLSchema will be used for this.
+XML files that do not have a `<targets>` or `<target>` root node are ignored.
 
 You can call `read()` multiple times to read files in different directories, if needed.  
 When all your configuration files are read, you call:
