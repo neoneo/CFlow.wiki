@@ -80,7 +80,7 @@ Let's extend the session controller a little bit and allow access based on some 
         public void function login(required Event event) {
             if (!arguments.event.allowAccess) {
                 arguments.event.cancel();
-                dispatchEvent("loginFailed", arguments.event);
+                arguments.dispatch("loginFailed");
             }
         }
 
